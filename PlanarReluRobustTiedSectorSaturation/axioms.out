@@ -1,0 +1,694 @@
+'PlanarReluRobustTiedSectorSaturation.planar_sector_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.widths_only_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.marks_and_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.single_matrix_tying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.rank_one_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.last_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.convexity_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.canonical_first_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.depth_one_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.network_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AForm_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AForm_apply_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AForm_eq_linOfValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AForm_succ_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffAt.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.eq_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.exists_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.of_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.exists_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.ne_zero_of_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.nonpos_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.relu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.signOn_of_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AffOn₁.zero_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.AltCycle.weaken_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ArcGood.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ArcGood.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.of_single_coord_homog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Few.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_at_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_four_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_four_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_ge_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.HProf_lipschitz_and_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.PieceGood.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.PieceGood.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.absorb_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.absorb_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.alternation_with_four_hinges_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.arbitrary_first_layer_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.breakPoints_hinge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.breakPoints_hinge_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.canonical_first_layer_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.convexity_barrier_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.convexity_barrier_partition_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.criterion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.depth_one_sectors_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.direction_pi_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.direction_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.evenGaps_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.evenGaps_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.evenGaps_plus_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.firstLayer_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.firstLayer_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.four_not_mem_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.fullBound_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.fullBound_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.generalNet_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.generalNet_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.hiddenLayer_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.hiddenLayer_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.hingeSum_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.hingeSum_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_conditions_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_one_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_three_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_two_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.isGap_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.isGap_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.last_width_one_conditions_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.last_width_one_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.layer_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.layer_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.mark_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.marks_and_gaps_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.marks_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.marks_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.mem_breakPoints_hinge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.net_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.net_example_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.net_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.network_regularity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.nonParallel_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_isGap_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_mark_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_mem_breakPoints_hinge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_mem_marks_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_nonParallel_antiparallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_nonParallel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_qualifies_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_qualifies_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.not_robustAt_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.one_one_not_mem_unitCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.one_zero_mem_unitCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.planarLayer_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.planarLayer_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.planar_sector_saturation_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.qualifies_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.rank_le_one_conditions_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.rank_one_barrier_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.rank_two_conditions_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.readout_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.readout_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.recurrent_tying_free_last_width_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.robustAt_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.rotate_pi_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.rotate_pi_div_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.sectors_eq_maximal_arcs_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.sectors_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.sectors_hinge_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.sectors_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.signExt_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.signExt_example_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.single_matrix_tying_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.tiedWidth_example' does not depend on any axioms
+'PlanarReluRobustTiedSectorSaturation.Sanity.tiedWidth_example_ne' does not depend on any axioms
+'PlanarReluRobustTiedSectorSaturation.Sanity.two_mem_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.Sanity.widths_only_classification_nonvacuous' depends on axioms: [propext,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.SignOn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.layer_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.layer_rank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.layer_width_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB_layer_width_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB_lift_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB_tailFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UB_tailFrom_rank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UForm_apply_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.UForm_succ_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.absVec_dot_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.abs_altVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.abs_max_zero_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.abs_normCoord_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.abs_sub_lt_of_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.affOn_chord_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.affOn_layer_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.affOn_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.affOn_subarc_of_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_final_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_firstLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_readout_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_single_hinge_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altCycle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.altVec_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.alternating_iff_exists_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angExt_add_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angExt_add_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angExt_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angleOf_direction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angleOf_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.angle_mem_Ioo_of_sin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arcParam_denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arcParam_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arcParam_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arcParam_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.arcParam_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.breakPoints_bound_of_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.breakPoints_comp_rotate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.breakPoints_inter_openArc_eq_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.breakPoints_inter_openArc_finite_and_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_affine_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_split_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.brk_subset_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chordParam_chordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chordParam_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chordProj_chordParam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chordProj_mem_openArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chord_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.chord_param_to_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.coneSign_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.coneSign_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.coneSign_succ_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.connected_unitCircle_contains_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.continuousOn_chordParam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.continuous_chordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.continuous_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.cramer_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.cycle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_chord_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_chord_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_neg_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_neg_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_ray_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.det2_unitRay_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.dirExt_add_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_Ioo_eq_compl_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_add_int_two_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_add_nat_two_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_add_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_angleOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_eq_scale_chord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_firstRayAngle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_injOn_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_inj_of_sub_lt_two_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_mem_unitCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_not_mem_openArc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.direction_period_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eqOn_linear_of_connected_open_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eq_linOfValues_on_openArc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eq_linear_of_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eq_or_eq_neg_of_det2_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.euclidNorm_chord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.euclidNorm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.euclidNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.euclidNorm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.evenGaps_eq_card_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.evenPart_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.evenPart_ray_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eventually_chordParam_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.eventually_chordParam_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_alternating_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_alternating_oddPart_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_angle_in_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_evenPart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_firstLayer_angleSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_hiddenLayer_angleSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_next_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_normalized_alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_partPt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_qualifying_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_refined_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_vMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.exists_vec_of_rank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.finalCenter_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.finalLayer_arc_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.finalLayer_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstLayer_affOn_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstLayer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstLayer_eq_planarLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstLayer_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstRayAngle_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstRayAngle_add_two_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.firstRayAngle_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.gap_lt_pi_of_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.generalNet_rank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.generalNet_rank_two_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hCoeff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hKnot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hSign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hSign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenFrom_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenFrom_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenFrom_step_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenFrom_step_left_heq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenLayer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hiddenLayer_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.hingeSum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.index_split' depends on axioms: [propext, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_one_ub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_three_ub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.intermediate_width_two_ub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.inv_euclidNorm_smul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.isGap_iff_eq_nextGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.isGap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.isOpen_in_unitCircle_direction_Ioo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.isOpen_openCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.kink_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.knotSeq_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.knotSeq_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.knotSeq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.knotSeq_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.knotSeq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.last_width_one_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_eq_maskMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_heq_of_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.layer_segment_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linOfValues_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linOfValues_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linOfValues_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linearIndep_vec_absVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linearMap_eq_of_det2_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linearMap_eq_of_eventuallyEq_unitCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linear_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.linear_maskMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mark_add_mul_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mark_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mark_congr_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mark_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mark_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.marks_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.max_zero_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mem_breakPoints_iff_mem_brk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mem_breakPoints_of_two_cones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mem_marks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mem_nhdsWithin_unitCircle_of_Ioo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mulVec_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.mul_sum_le_absVec_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.narrowStep_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.narrowStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ncard_brk_split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.necessity_U_imp_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.net_eq_generalNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.net_finite_and_le_fullBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.nextGap_isGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.nextGap_le_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.no_four_alternation_three_hinges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.no_mem_in_open_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.no_zero_on_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.normCoord_chord_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.normCoord_chord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.normCoord_chord_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.normCoord_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.not_affAt_add_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.not_affAt_of_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.not_affAt_of_two_slopes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.odd_marks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.openArc_disjoint_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_mid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_mono_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partPt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.phi_sub_and_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.planarLayer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.planarLayer_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.posHomogVec_firstLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.posHomogVec_hiddenLayer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.posHomogVec_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.posHomog_generalNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.posHomog_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.profile_ratio_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.profile_ratio_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.profile_ratio_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.qualifies_of_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.rank_two_of_two_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ray_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ray_add_two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.ray_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.readout_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.readout_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.refine_angle_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.robustAt_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.robustAt_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.rotate_homeomorph_unitCircle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.rotate_mem_unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.rowCenter_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.row_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sectors_comp_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.segGood_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.segGood_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.segGood_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.segment_nonneg_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_add_eq_pow_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_add_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_add_two_mul_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_eq_one_or_neg_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_succ_of_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.signExt_succ_of_not_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sin_cross_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.stepCenter_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.stepMargin_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.stepMargin_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sub_slope_eq_det2_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sumForm_maskMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sum_abs_hCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sum_mul_eq_of_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sum_mul_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sum_nextGap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.sum_nonneg_pos_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailFrom_hiddenLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailFrom_homog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailFrom_succ_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailFrom_zero_eq_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailHolds_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailHolds_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.tailSpec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.two_le_abs_hCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.unitCircle_cover_of_angExt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.unitCircle_eq_rays_union_arcs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.unitRay_add_two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.unitRay_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.unitRay_mem_unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.vL1_altVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.vL1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.vertex_mem_breakPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.vertex_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.widthThreeB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.widthThreeB_ge3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.widthThreeB_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarReluRobustTiedSectorSaturation.width_three_live_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

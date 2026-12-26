@@ -1,0 +1,319 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.IsGap",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → ℕ → ℕ → Prop",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) (k g : ℕ) =>\n  0 < g ∧\n    PlanarReluRobustTiedSectorSaturation.Mark hn s (k + g) ∧\n      ∀ (e : ℕ), 0 < e → e < g → ¬PlanarReluRobustTiedSectorSaturation.Mark hn s (k + e)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.Mark",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → ℕ → Prop",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) (k : ℕ) =>\n  PlanarReluRobustTiedSectorSaturation.signExt hn s k ≠ PlanarReluRobustTiedSectorSaturation.signExt hn s (k + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.NonParallel",
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin 2) ℝ → Prop",
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin 2) ℝ) =>\n  (∀ (i : Fin n), A i ≠ 0) ∧ ∀ (i j : Fin n), i ≠ j → A i 0 * A j 1 ≠ A i 1 * A j 0"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.Qualifies",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → Prop",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) => Even n ∧ 3 ≤ PlanarReluRobustTiedSectorSaturation.evenGaps hn s"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.RobustAt",
+      "type": "(w : ℕ → ℕ) →\n  (Fin (w 0) → ℝ) →\n    (Fin (w 0) → ℝ) → (d : ℕ) → PlanarReluRobustTiedSectorSaturation.Weights w → (Fin (w d) → ℝ) → ℕ → Prop",
+      "value": "fun (w : ℕ → ℕ) (t s : Fin (w 0) → ℝ) (d : ℕ) (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w d) → ℝ)\n    (N : ℕ) =>\n  ∃ (ε : ℝ),\n    0 < ε ∧\n      ∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ),\n        (∀ j < d, ∀ (a : Fin (w (j + 1))) (b : Fin (w j)), |W j a b - W₀ j a b| < ε) →\n          (∀ (i : Fin (w d)), |c i - c₀ i| < ε) →\n            PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) = N"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.Weights",
+      "type": "(ℕ → ℕ) → Type",
+      "value": "fun (w : ℕ → ℕ) => (j : ℕ) → Matrix (Fin (w (j + 1))) (Fin (w j)) ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.absorb",
+      "type": "{w : ℕ → ℕ} →\n  Equiv.Perm (Fin (w 0)) →\n    (Fin (w 0) → ℝ) → PlanarReluRobustTiedSectorSaturation.Weights w → PlanarReluRobustTiedSectorSaturation.Weights w",
+      "value": "fun {w : ℕ → ℕ} (σ : Equiv.Perm (Fin (w 0))) (α : Fin (w 0) → ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w)\n    (x : ℕ) =>\n  match x with\n  | 0 => fun (a : Fin (w (0 + 1))) (b : Fin (w 0)) => W 0 a ((Equiv.symm σ) b) * α ((Equiv.symm σ) b)\n  | j.succ => W (j + 1)",
+      "value_typed": "fun {w : ℕ → ℕ} (σ : Equiv.Perm (Fin (w 0))) (α : Fin (w 0) → ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w)\n    (x : ℕ) =>\n  match x with\n  | 0 => fun (a : Fin (w (0 + 1))) (b : Fin (w 0)) =>\n    W 0 a ((Equiv.symm σ : Fin (w 0) → Fin (w 0)) b) * α ((Equiv.symm σ : Fin (w 0) → Fin (w 0)) b)\n  | j.succ => W (j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.breakPoints",
+      "type": "(ℝ × ℝ → ℝ) → Set (ℝ × ℝ)",
+      "value": "fun (f : ℝ × ℝ → ℝ) =>\n  {p : ℝ × ℝ |\n    p ∈ PlanarReluRobustTiedSectorSaturation.unitCircle ∧\n      ¬∃ (l : ℝ × ℝ →ₗ[ℝ] ℝ), ∀ᶠ (z : ℝ × ℝ) in nhdsWithin p PlanarReluRobustTiedSectorSaturation.unitCircle, f z = l z}",
+      "value_typed": "fun (f : ℝ × ℝ → ℝ) =>\n  {p : ℝ × ℝ |\n    p ∈ PlanarReluRobustTiedSectorSaturation.unitCircle ∧\n      ¬∃ (l : ℝ × ℝ →ₗ[ℝ] ℝ),\n          ∀ᶠ (z : ℝ × ℝ) in nhdsWithin p PlanarReluRobustTiedSectorSaturation.unitCircle, f z = (l : ℝ × ℝ → ℝ) z}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.counts",
+      "type": "(w : ℕ → ℕ) → (Fin (w 0) → ℝ) → (Fin (w 0) → ℝ) → ℕ → Set ℕ",
+      "value": "fun (w : ℕ → ℕ) (t s : Fin (w 0) → ℝ) (d : ℕ) =>\n  {N : ℕ |\n    ∃ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ),\n      PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) = N}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.direction",
+      "type": "ℝ → ℝ × ℝ",
+      "value": "fun (φ : ℝ) => (Real.cos φ, Real.sin φ)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.evenGaps",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → ℕ",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) =>\n  {k ∈ PlanarReluRobustTiedSectorSaturation.marks hn s |\n      ∃ (g : ℕ), Even g ∧ PlanarReluRobustTiedSectorSaturation.IsGap hn s k g}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.firstLayer",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℝ × ℝ → Fin n → ℝ",
+      "value": "fun {n : ℕ} (t s : Fin n → ℝ) (z : ℝ × ℝ) (i : Fin n) => max 0 (s i * (z.2 - t i * z.1))"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.fullBound",
+      "type": "(ℕ → ℕ) → ℕ → ℕ",
+      "value": "fun (w : ℕ → ℕ) (d : ℕ) => 2 * w 0 * ∏ i ∈ Finset.range d, (w (i + 1) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.generalNet",
+      "type": "(w : ℕ → ℕ) →\n  Matrix (Fin (w 0)) (Fin 2) ℝ → PlanarReluRobustTiedSectorSaturation.Weights w → (d : ℕ) → (Fin (w d) → ℝ) → ℝ × ℝ → ℝ",
+      "value": "fun (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ)\n    (c : Fin (w d) → ℝ) (z : ℝ × ℝ) =>\n  PlanarReluRobustTiedSectorSaturation.readout w W d c (PlanarReluRobustTiedSectorSaturation.planarLayer A z)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarReluRobustTiedSectorSaturation.hiddenLayer.eq_1",
+          "statement": "∀ (w : ℕ → ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (x : Fin (w 0) → ℝ), PlanarReluRobustTiedSectorSaturation.hiddenLayer w W x 0 = x"
+        },
+        {
+          "name": "PlanarReluRobustTiedSectorSaturation.hiddenLayer.eq_2",
+          "statement": "∀ (w : ℕ → ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (x : Fin (w 0) → ℝ) (j : ℕ), PlanarReluRobustTiedSectorSaturation.hiddenLayer w W x j.succ = PlanarReluRobustTiedSectorSaturation.layer (W j) (PlanarReluRobustTiedSectorSaturation.hiddenLayer w W x j)"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.hiddenLayer",
+      "type": "(w : ℕ → ℕ) → PlanarReluRobustTiedSectorSaturation.Weights w → (Fin (w 0) → ℝ) → (j : ℕ) → Fin (w j) → ℝ",
+      "value": "fun (w : ℕ → ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (x : Fin (w 0) → ℝ) (x_1 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Fin (w x) → ℝ) x_1 (PlanarReluRobustTiedSectorSaturation.hiddenLayer._f w W x)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.hingeSum",
+      "type": "{m : ℕ} → (Fin m → ℝ) → (Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) → ℝ × ℝ → ℝ",
+      "value": "fun {m : ℕ} (u : Fin m → ℝ) (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (z : ℝ × ℝ) => ∑ i : Fin m, u i * max 0 ((l i) z)",
+      "value_typed": "fun {m : ℕ} (u : Fin m → ℝ) (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (z : ℝ × ℝ) => ∑ i : Fin m, u i * max 0 ((l i : ℝ × ℝ → ℝ) z)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.layer",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → (Fin n → ℝ) → Fin m → ℝ",
+      "value": "fun {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) (i : Fin m) => max 0 (M.mulVec x i)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.marks",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → Finset ℕ",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) => {k ∈ Finset.range n | PlanarReluRobustTiedSectorSaturation.Mark hn s k}"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.net",
+      "type": "(w : ℕ → ℕ) →\n  (Fin (w 0) → ℝ) →\n    (Fin (w 0) → ℝ) → PlanarReluRobustTiedSectorSaturation.Weights w → (d : ℕ) → (Fin (w d) → ℝ) → ℝ × ℝ → ℝ",
+      "value": "fun (w : ℕ → ℕ) (t s : Fin (w 0) → ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ) (c : Fin (w d) → ℝ)\n    (z : ℝ × ℝ) =>\n  PlanarReluRobustTiedSectorSaturation.readout w W d c (PlanarReluRobustTiedSectorSaturation.firstLayer t s z)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PlanarReluRobustTiedSectorSaturation.planarLayer.eq_1",
+          "statement": "∀ {n : ℕ} (A : Matrix (Fin n) (Fin 2) ℝ) (z : ℝ × ℝ) (i : Fin n), PlanarReluRobustTiedSectorSaturation.planarLayer A z i = max 0 (A i 0 * z.1 + A i 1 * z.2)"
+        }
+      ],
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.planarLayer",
+      "type": "{n : ℕ} → Matrix (Fin n) (Fin 2) ℝ → ℝ × ℝ → Fin n → ℝ",
+      "value": "fun {n : ℕ} (A : Matrix (Fin n) (Fin 2) ℝ) (z : ℝ × ℝ) (i : Fin n) => max 0 (A i 0 * z.1 + A i 1 * z.2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.readout",
+      "type": "(w : ℕ → ℕ) → PlanarReluRobustTiedSectorSaturation.Weights w → (d : ℕ) → (Fin (w d) → ℝ) → (Fin (w 0) → ℝ) → ℝ",
+      "value": "fun (w : ℕ → ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ) (c : Fin (w d) → ℝ) (x : Fin (w 0) → ℝ) =>\n  ∑ i : Fin (w d), c i * PlanarReluRobustTiedSectorSaturation.hiddenLayer w W x d i"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.rotate",
+      "type": "ℝ → ℝ × ℝ → ℝ × ℝ",
+      "value": "fun (θ : ℝ) (z : ℝ × ℝ) => (Real.cos θ * z.1 - Real.sin θ * z.2, Real.sin θ * z.1 + Real.cos θ * z.2)"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.sectors",
+      "type": "(ℝ × ℝ → ℝ) → ℕ",
+      "value": "fun (f : ℝ × ℝ → ℝ) => max 1 (PlanarReluRobustTiedSectorSaturation.breakPoints f).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "type": "{n : ℕ} → 0 < n → (Fin n → ℝ) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (hn : 0 < n) (s : Fin n → ℝ) (k : ℕ) => (-1) ^ (k / n) * s ⟨k % n, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.tiedWidth",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (n k x : ℕ) =>\n  match x with\n  | 0 => n\n  | n.succ => k"
+    },
+    {
+      "kind": "def",
+      "name": "PlanarReluRobustTiedSectorSaturation.unitCircle",
+      "type": "Set (ℝ × ℝ)",
+      "value": "{z : ℝ × ℝ | z.1 ^ 2 + z.2 ^ 2 = 1}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.sectors",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges",
+      "statement": "∀ (m : ℕ), 4 ≤ m → ∀ (α β : ℝ), α < β → β < α + Real.pi → ∃ (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (u : Fin m → ℝ) (θ : Fin (m + 2) → ℝ), StrictMono θ ∧ θ 0 = α ∧ θ (Fin.last (m + 1)) = β ∧ (∀ (i : Fin m), ∀ φ ∈ Set.Icc α β, (l i) (PlanarReluRobustTiedSectorSaturation.direction φ) = 0 ↔ φ = θ i.succ.castSucc) ∧ ∀ (a : Fin (m + 1)), PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.castSucc)) * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.succ)) < 0",
+      "statement_sha256": "b3dd9c311c923da728661df2ef2bf4a2a9a1c695235d94f0f3a5a583686f905a",
+      "statement_typed": "∀ (m : ℕ), 4 ≤ m → ∀ (α β : ℝ), α < β → β < α + Real.pi → ∃ (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (u : Fin m → ℝ) (θ : Fin (m + 2) → ℝ), StrictMono θ ∧ θ 0 = α ∧ θ (Fin.last (m + 1)) = β ∧ (∀ (i : Fin m), ∀ φ ∈ Set.Icc α β, (l i : ℝ × ℝ → ℝ) (PlanarReluRobustTiedSectorSaturation.direction φ) = 0 ↔ φ = θ i.succ.castSucc) ∧ ∀ (a : Fin (m + 1)), PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.castSucc)) * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.succ)) < 0"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+      "statement": "∀ (w : ℕ → ℕ) (d : ℕ), 1 ≤ d → (∀ j ≤ d, 0 < w j) → ∀ (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), ((PlanarReluRobustTiedSectorSaturation.breakPoints (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c)).Finite ∧ PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) ≤ PlanarReluRobustTiedSectorSaturation.fullBound w d) ∧ (A.rank ≤ 1 → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) ≤ 2 ∧ 4 ≤ PlanarReluRobustTiedSectorSaturation.fullBound w d) ∧ (A.rank = 2 → ¬PlanarReluRobustTiedSectorSaturation.NonParallel A → (⋃ (i : Fin (w 0)), PlanarReluRobustTiedSectorSaturation.breakPoints fun (z : ℝ × ℝ) => PlanarReluRobustTiedSectorSaturation.planarLayer A z i).Finite ∧ (⋃ (i : Fin (w 0)), PlanarReluRobustTiedSectorSaturation.breakPoints fun (z : ℝ × ℝ) => PlanarReluRobustTiedSectorSaturation.planarLayer A z i).ncard + 2 ≤ 2 * w 0 ∧ PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) + 2 * ∏ i ∈ Finset.range d, (w (i + 1) + 1) ≤ PlanarReluRobustTiedSectorSaturation.fullBound w d) ∧ (¬PlanarReluRobustTiedSectorSaturation.NonParallel A → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) < PlanarReluRobustTiedSectorSaturation.fullBound w d)",
+      "statement_sha256": "6ad669928a4dc35f40770f5258e555cbbf290be38207b9256ab4338e56e2a1e9"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.canonical_first_layer",
+      "statement": "∀ (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ), PlanarReluRobustTiedSectorSaturation.NonParallel A → ∃ (θ : ℝ) (σ : Equiv.Perm (Fin (w 0))) (α : Fin (w 0) → ℝ) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ), (∀ (i : Fin (w 0)), 0 < α i) ∧ StrictMono t ∧ (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) ∧ (∀ (z : ℝ × ℝ) (i : Fin (w 0)), PlanarReluRobustTiedSectorSaturation.planarLayer A z i = α i * PlanarReluRobustTiedSectorSaturation.firstLayer t s (PlanarReluRobustTiedSectorSaturation.rotate θ z) (σ i)) ∧ Function.Bijective (PlanarReluRobustTiedSectorSaturation.absorb σ α) ∧ (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w), (PlanarReluRobustTiedSectorSaturation.absorb σ α W 0).rank = (W 0).rank) ∧ ∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ), 1 ≤ d → ∀ (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) = PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s (PlanarReluRobustTiedSectorSaturation.absorb σ α W) d c)",
+      "statement_sha256": "bdce9d5f67ceb8e4b1e3a5ebc5e71a4d9499894c1a829236b72e14b3961be565",
+      "statement_typed": "∀ (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ), PlanarReluRobustTiedSectorSaturation.NonParallel A → ∃ (θ : ℝ) (σ : Equiv.Perm (Fin (w 0))) (α : Fin (w 0) → ℝ) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ), (∀ (i : Fin (w 0)), 0 < α i) ∧ StrictMono t ∧ (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) ∧ (∀ (z : ℝ × ℝ) (i : Fin (w 0)), PlanarReluRobustTiedSectorSaturation.planarLayer A z i = α i * PlanarReluRobustTiedSectorSaturation.firstLayer t s (PlanarReluRobustTiedSectorSaturation.rotate θ z) ((σ : Fin (w 0) → Fin (w 0)) i)) ∧ Function.Bijective (PlanarReluRobustTiedSectorSaturation.absorb σ α) ∧ (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w), (PlanarReluRobustTiedSectorSaturation.absorb σ α W 0).rank = (W 0).rank) ∧ ∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ), 1 ≤ d → ∀ (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) = PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s (PlanarReluRobustTiedSectorSaturation.absorb σ α W) d c)"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+      "statement": "∀ (m : ℕ), 1 ≤ m → m ≤ 3 → ∀ (α β : ℝ), α < β → β < α + Real.pi → ∀ (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (u : Fin m → ℝ), (∀ (r : ℕ) (θ : Fin (r + 1) → ℝ), StrictMono θ → θ 0 = α → θ (Fin.last r) = β → (∀ (a : Fin r) (i : Fin m), (∀ φ ∈ Set.Icc (θ a.castSucc) (θ a.succ), 0 ≤ (l i) (PlanarReluRobustTiedSectorSaturation.direction φ)) ∨ ∀ φ ∈ Set.Icc (θ a.castSucc) (θ a.succ), (l i) (PlanarReluRobustTiedSectorSaturation.direction φ) ≤ 0) → {a : Fin r | PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.castSucc)) * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.succ)) < 0}.ncard + 1 ≤ m) ∧ (m = 3 → ¬∃ (τ : ℝ) (p : Fin 4 → ℝ), (τ = 1 ∨ τ = -1) ∧ StrictMono p ∧ (∀ (a : Fin 4), p a ∈ Set.Icc α β) ∧ ∀ (a : Fin 4), 0 < τ * (-1) ^ ↑a * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (p a)))",
+      "statement_sha256": "9d28d714acf7b1254027ec6d71a278e4b2d2fcd37cab7fe3ed51e49788db78e6",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → m ≤ 3 → ∀ (α β : ℝ), α < β → β < α + Real.pi → ∀ (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (u : Fin m → ℝ), (∀ (r : ℕ) (θ : Fin (r + 1) → ℝ), StrictMono θ → θ 0 = α → θ (Fin.last r) = β → (∀ (a : Fin r) (i : Fin m), (∀ φ ∈ Set.Icc (θ a.castSucc) (θ a.succ), 0 ≤ (l i : ℝ × ℝ → ℝ) (PlanarReluRobustTiedSectorSaturation.direction φ)) ∨ ∀ φ ∈ Set.Icc (θ a.castSucc) (θ a.succ), (l i : ℝ × ℝ → ℝ) (PlanarReluRobustTiedSectorSaturation.direction φ) ≤ 0) → {a : Fin r | PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.castSucc)) * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (θ a.succ)) < 0}.ncard + 1 ≤ m) ∧ (m = 3 → ¬∃ (τ : ℝ) (p : Fin 4 → ℝ), (τ = 1 ∨ τ = -1) ∧ StrictMono p ∧ (∀ (a : Fin 4), p a ∈ Set.Icc α β) ∧ ∀ (a : Fin 4), 0 < τ * (-1) ^ (↑a : ℕ) * PlanarReluRobustTiedSectorSaturation.hingeSum u l (PlanarReluRobustTiedSectorSaturation.direction (p a)))"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.depth_one_sectors",
+      "statement": "∀ (n : ℕ), 0 < n → ∀ (t s c : Fin n → ℝ), StrictMono t → (∀ (i : Fin n), s i = 1 ∨ s i = -1) → (∀ (i : Fin n), c i ≠ 0) → (PlanarReluRobustTiedSectorSaturation.sectors fun (z : ℝ × ℝ) => ∑ i : Fin n, c i * PlanarReluRobustTiedSectorSaturation.firstLayer t s z i) = 2 * n",
+      "statement_sha256": "b4b3170055f854342944dc19f881b529ff67e7e79c3582b307e043510eac30bc"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.intermediate_width_one",
+      "statement": "∀ (w : ℕ → ℕ) (d q : ℕ), q + 1 < d → ∀ (hw : ∀ j ≤ d, 0 < w j) (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → w (q + 1) = 1 → (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ≤ 3 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s → (∀ (i : ℕ), 1 ≤ i → i ≤ q → 4 ≤ w i) → ∃ (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.RobustAt w t s d W₀ c₀ (3 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)))",
+      "statement_sha256": "6ccbe33c93d0977d6277316c23341fb807a0e7f15d356d78683655884506244f"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.intermediate_width_three",
+      "statement": "∀ (w : ℕ → ℕ) (d q : ℕ), q + 1 < d → ∀ (hw : ∀ j ≤ d, 0 < w j) (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → w (q + 1) = 3 → (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ≤ (4 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (1 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1))) ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s → (∀ (i : ℕ), 1 ≤ i → i < d → i ≠ q + 1 → 4 ≤ w i) → 2 ≤ w d → ∃ (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w d) → ℝ), (∀ j < d, (W₀ j).rank = 2) ∧ PlanarReluRobustTiedSectorSaturation.RobustAt w t s d W₀ c₀ ((4 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (1 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1))))",
+      "statement_sha256": "430b5a37dd6246a7ffb445ed2e379ee09ad49a9c14a70f94905c2e71a416ebf6"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.intermediate_width_two",
+      "statement": "∀ (w : ℕ → ℕ) (d q : ℕ), q + 1 < d → ∀ (hw : ∀ j ≤ d, 0 < w j) (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → w (q + 1) = 2 → (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ≤ (2 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (2 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1))) ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s → (∀ (i : ℕ), 1 ≤ i → i < d → i ≠ q + 1 → 4 ≤ w i) → 2 ≤ w d → ∃ (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w d) → ℝ), (∀ j < d, (W₀ j).rank = 2) ∧ PlanarReluRobustTiedSectorSaturation.RobustAt w t s d W₀ c₀ ((2 * w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (2 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1))))",
+      "statement_sha256": "ab792549b6ab3bd94493776eb60e362d13a83ae1f4304c3d6b8cd63bc0af628b"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.last_width_one",
+      "statement": "∀ (w : ℕ → ℕ) (e : ℕ) (hw : ∀ j ≤ e + 1, 0 < w j) (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → w (e + 1) = 1 → (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w (e + 1)) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W (e + 1) c) ≤ 3 * w 0 * ∏ i ∈ Finset.range e, (w (i + 1) + 1)) ∧ 4 * (3 * w 0 * ∏ i ∈ Finset.range e, (w (i + 1) + 1)) = 3 * PlanarReluRobustTiedSectorSaturation.fullBound w (e + 1) ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s → (∀ (i : ℕ), 1 ≤ i → i ≤ e → 4 ≤ w i) → ∃ (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w (e + 1)) → ℝ), (∀ j < e, (W₀ j).rank = 2) ∧ (W₀ e).rank = 1 ∧ PlanarReluRobustTiedSectorSaturation.RobustAt w t s (e + 1) W₀ c₀ (3 * w 0 * ∏ i ∈ Finset.range e, (w (i + 1) + 1)))",
+      "statement_sha256": "977893190cab3e4a92ccbe68fc838cee86d93123d1e81150036a6f027ef7cfa1"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.marks_and_gaps",
+      "statement": "∀ (n : ℕ) (hn : 0 < n) (s : Fin n → ℝ), (∀ (i : Fin n), s i = 1 ∨ s i = -1) → Odd (PlanarReluRobustTiedSectorSaturation.marks hn s).card ∧ (PlanarReluRobustTiedSectorSaturation.marks hn s).card ≤ n ∧ (∃ (g : ℕ → ℕ), (∀ k ∈ PlanarReluRobustTiedSectorSaturation.marks hn s, g k ≤ n ∧ ∀ (g' : ℕ), PlanarReluRobustTiedSectorSaturation.IsGap hn s k g' ↔ g' = g k) ∧ ∑ k ∈ PlanarReluRobustTiedSectorSaturation.marks hn s, g k = n) ∧ (Even n → Odd (PlanarReluRobustTiedSectorSaturation.evenGaps hn s) ∧ (¬3 ≤ PlanarReluRobustTiedSectorSaturation.evenGaps hn s → PlanarReluRobustTiedSectorSaturation.evenGaps hn s = 1)) ∧ (3 ≤ PlanarReluRobustTiedSectorSaturation.evenGaps hn s → 6 ≤ n) ∧ (n = 6 → (3 ≤ PlanarReluRobustTiedSectorSaturation.evenGaps hn s ↔ (PlanarReluRobustTiedSectorSaturation.marks hn s).card = 3 ∧ ∀ k ∈ PlanarReluRobustTiedSectorSaturation.marks hn s, PlanarReluRobustTiedSectorSaturation.IsGap hn s k 2))",
+      "statement_sha256": "09f39a746c8364263690fcaac51e04996a6b3172d72cdd6dfc63beaf5ed69533"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.network_regularity",
+      "statement": "∀ (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (t s : Fin (w 0) → ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ) (c : Fin (w d) → ℝ), (Continuous (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) ∧ ∀ (r : ℝ) (z : ℝ × ℝ), 0 ≤ r → PlanarReluRobustTiedSectorSaturation.generalNet w A W d c (r • z) = r * PlanarReluRobustTiedSectorSaturation.generalNet w A W d c z) ∧ Continuous (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ∧ ∀ (r : ℝ) (z : ℝ × ℝ), 0 ≤ r → PlanarReluRobustTiedSectorSaturation.net w t s W d c (r • z) = r * PlanarReluRobustTiedSectorSaturation.net w t s W d c z",
+      "statement_sha256": "1d1a0ed9d7e9715a4119a9b95cfb6d8cf229142c5415103781b606efc8f20a8f"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "statement": "∀ (w : ℕ → ℕ) (d : ℕ), 1 ≤ d → ∀ (hw : ∀ j ≤ d, 0 < w j) (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → (∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), (PlanarReluRobustTiedSectorSaturation.breakPoints (PlanarReluRobustTiedSectorSaturation.net w t s W d c)).Finite ∧ PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ≤ PlanarReluRobustTiedSectorSaturation.fullBound w d) ∧ [PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s ∧ (∀ (i : ℕ), 1 ≤ i → i < d → 4 ≤ w i) ∧ 2 ≤ w d, ∃ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) = PlanarReluRobustTiedSectorSaturation.fullBound w d, ∃ (W₀ : PlanarReluRobustTiedSectorSaturation.Weights w) (c₀ : Fin (w d) → ℝ), (∀ j < d, (W₀ j).rank = 2) ∧ PlanarReluRobustTiedSectorSaturation.RobustAt w t s d W₀ c₀ (PlanarReluRobustTiedSectorSaturation.fullBound w d)].TFAE ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s → (∀ (e : ℕ), d = e + 1 → w d = 1 → (∀ (i : ℕ), 1 ≤ i → i < d → 4 ≤ w i) → IsGreatest (PlanarReluRobustTiedSectorSaturation.counts w t s d) (3 * (w 0 * ∏ i ∈ Finset.range e, (w (i + 1) + 1)))) ∧ ∀ (q : ℕ), q + 1 < d → (w (q + 1) = 1 → (∀ (i : ℕ), 1 ≤ i → i ≤ q → 4 ≤ w i) → IsGreatest (PlanarReluRobustTiedSectorSaturation.counts w t s d) (3 * (w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)))) ∧ ((∀ (i : ℕ), 1 ≤ i → i < d → i ≠ q + 1 → 4 ≤ w i) → 2 ≤ w d → (w (q + 1) = 2 → IsGreatest (PlanarReluRobustTiedSectorSaturation.counts w t s d) (2 * (w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (2 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1)))) ∧ (w (q + 1) = 3 → IsGreatest (PlanarReluRobustTiedSectorSaturation.counts w t s d) (4 * (w 0 * ∏ i ∈ Finset.range q, (w (i + 1) + 1)) * (1 + ∏ i ∈ Finset.Ico (q + 1) d, (w (i + 1) + 1)))))) ∧ ∀ (k : ℕ), 4 ≤ k → (PlanarReluRobustTiedSectorSaturation.Qualifies ⋯ s ↔ ∃ (Win : Matrix (Fin k) (Fin (w 0)) ℝ) (Wrec : Matrix (Fin k) (Fin k) ℝ) (v : Fin k → ℝ) (ε : ℝ), Win.rank = 2 ∧ Wrec.rank = 2 ∧ 0 < ε ∧ ∀ (e : ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k)) (c : Fin k → ℝ), (∀ (a : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k (0 + 1))) (b : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k 0)), |W 0 a b - Win a b| < ε) → (∀ j < e, ∀ (a : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k (j + 1 + 1))) (b : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k (j + 1))), |W (j + 1) a b - Wrec a b| < ε) → (∀ (i : Fin k), |c i - v i| < ε) → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net (PlanarReluRobustTiedSectorSaturation.tiedWidth (w 0) k) t s W (e + 1) c) = 2 * w 0 * (k + 1) ^ (e + 1))",
+      "statement_sha256": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.rank_one_barrier",
+      "statement": "∀ (w : ℕ → ℕ) (d : ℕ), 1 ≤ d → (∀ j ≤ d, 0 < w j) → ∀ (t s : Fin (w 0) → ℝ), StrictMono t → (∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) → ∀ (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), ∀ j < d, ((W j).rank ≤ 1 → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) ≤ 4 * w 0 * ∏ i ∈ (Finset.range d).erase j, (w (i + 1) + 1)) ∧ (2 ≤ w (j + 1) → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net w t s W d c) = PlanarReluRobustTiedSectorSaturation.fullBound w d → 2 ≤ (W j).rank)",
+      "statement_sha256": "1d022ac5780d2eca3ea27f8aec7d3613ed4e07cb3d027dc92374ef8b6715c94c"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width",
+      "statement": "∀ (n k m : ℕ) (hn : 0 < n), 4 ≤ k → 2 ≤ m → ∀ (t s : Fin n → ℝ), StrictMono t → (∀ (i : Fin n), s i = 1 ∨ s i = -1) → (PlanarReluRobustTiedSectorSaturation.Qualifies hn s ↔ ∃ (Win : Matrix (Fin k) (Fin n) ℝ) (Wrec : Matrix (Fin k) (Fin k) ℝ) (Wout : Matrix (Fin m) (Fin k) ℝ) (v : Fin m → ℝ) (ε : ℝ), Win.rank = 2 ∧ Wrec.rank = 2 ∧ Wout.rank = 2 ∧ 0 < ε ∧ ∀ (e : ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights (PlanarReluRobustTiedSectorSaturation.tiedWidth n k)) (V : Matrix (Fin m) (Fin k) ℝ) (c : Fin m → ℝ), (∀ (a : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth n k (0 + 1))) (b : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth n k 0)), |W 0 a b - Win a b| < ε) → (∀ j < e, ∀ (a : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth n k (j + 1 + 1))) (b : Fin (PlanarReluRobustTiedSectorSaturation.tiedWidth n k (j + 1))), |W (j + 1) a b - Wrec a b| < ε) → (∀ (a : Fin m) (b : Fin k), |V a b - Wout a b| < ε) → (∀ (i : Fin m), |c i - v i| < ε) → (PlanarReluRobustTiedSectorSaturation.sectors fun (z : ℝ × ℝ) => ∑ i : Fin m, c i * PlanarReluRobustTiedSectorSaturation.layer V (PlanarReluRobustTiedSectorSaturation.hiddenLayer (PlanarReluRobustTiedSectorSaturation.tiedWidth n k) W (PlanarReluRobustTiedSectorSaturation.firstLayer t s z) (e + 1)) i) = 2 * n * (k + 1) ^ (e + 1) * (m + 1))",
+      "statement_sha256": "8a5198fdd9eefb5e814296d5fad8e17380196c058ca38ecbf30f9f77d114f09c"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs",
+      "statement": "∀ (f : ℝ × ℝ → ℝ), Continuous f → (PlanarReluRobustTiedSectorSaturation.breakPoints f).Finite → PlanarReluRobustTiedSectorSaturation.sectors f = {J : Set (ℝ × ℝ) | Maximal (fun (J' : Set (ℝ × ℝ)) => J' ⊆ PlanarReluRobustTiedSectorSaturation.unitCircle ∧ IsConnected J' ∧ ∃ (l : ℝ × ℝ →ₗ[ℝ] ℝ), Set.EqOn f (⇑l) J') J}.ncard",
+      "statement_sha256": "aca69768733fda6b0bfae84ecba0869b75609c29eb4af80e32c8e4da671cdf10",
+      "statement_typed": "∀ (f : ℝ × ℝ → ℝ), Continuous f → (PlanarReluRobustTiedSectorSaturation.breakPoints f).Finite → PlanarReluRobustTiedSectorSaturation.sectors f = {J : Set (ℝ × ℝ) | Maximal (fun (J' : Set (ℝ × ℝ)) => J' ⊆ PlanarReluRobustTiedSectorSaturation.unitCircle ∧ IsConnected J' ∧ ∃ (l : ℝ × ℝ →ₗ[ℝ] ℝ), Set.EqOn f (⇑l : ℝ × ℝ → ℝ) J') J}.ncard"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.single_matrix_tying",
+      "statement": "∀ (n : ℕ) (hn : 0 < n) (t s : Fin n → ℝ), StrictMono t → (∀ (i : Fin n), s i = 1 ∨ s i = -1) → ((∃ (e : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ), PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net (fun (x : ℕ) => n) t s (fun (x : ℕ) => M) (e + 1) v) = 2 * n * (n + 1) ^ (e + 1)) → Even n ∧ 6 ≤ n ∧ 3 ≤ PlanarReluRobustTiedSectorSaturation.evenGaps hn s) ∧ (PlanarReluRobustTiedSectorSaturation.Qualifies hn s → ∃ (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) (ε : ℝ), M.rank = 2 ∧ 0 < ε ∧ ∀ (e : ℕ) (W : PlanarReluRobustTiedSectorSaturation.Weights fun (x : ℕ) => n) (c : Fin n → ℝ), (∀ j ≤ e, ∀ (a : Fin ((fun (x : ℕ) => n) (j + 1))) (b : Fin ((fun (x : ℕ) => n) j)), |W j a b - M a b| < ε) → (∀ (i : Fin n), |c i - v i| < ε) → PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.net (fun (x : ℕ) => n) t s W (e + 1) c) = 2 * n * (n + 1) ^ (e + 1))",
+      "statement_sha256": "047c6d923837f2184e190bcf8174f88f2771261516917079d7dbe958544425ca"
+    },
+    {
+      "name": "PlanarReluRobustTiedSectorSaturation.widths_only_classification",
+      "statement": "∀ (w : ℕ → ℕ) (d : ℕ), 1 ≤ d → (∀ j ≤ d, 0 < w j) → ((∃ (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), PlanarReluRobustTiedSectorSaturation.NonParallel A ∧ PlanarReluRobustTiedSectorSaturation.sectors (PlanarReluRobustTiedSectorSaturation.generalNet w A W d c) = PlanarReluRobustTiedSectorSaturation.fullBound w d) ↔ Even (w 0) ∧ 6 ≤ w 0 ∧ (∀ (i : ℕ), 1 ≤ i → i < d → 4 ≤ w i) ∧ 2 ≤ w d)",
+      "statement_sha256": "bc1a9d15dbf926089dbf90352e1b93ae50191aad3fdc9fba2cdb2f180333b024"
+    }
+  ]
+}

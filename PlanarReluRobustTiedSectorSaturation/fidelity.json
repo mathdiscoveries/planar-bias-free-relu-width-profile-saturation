@@ -1,0 +1,602 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "021189781bda3448fc11348ff8a439c80fceb9f31064bc769819e7c5f4a122be",
+  "scope": {
+    "axiom_reports": 431,
+    "specification_definitions": 29,
+    "compared_theorems": 17,
+    "supporting": 414,
+    "note": "Verify.lean requests 431 distinct axiom reports, covering 17 compared theorems and 414 supporting declarations including 82 sanity theorems. The comparator separately checks 29 definition entries, comprising 26 written definitions and three generated helpers. The queries do not enumerate every public declaration or helper."
+  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "> A bias-free planar ReLU network splits the circle of directions into at most\n> $2n_1\\prod_{j=2}^L(n_j+1)$ linear sectors. We prove parity is paid only at layer 1: saturation\n> holds (unconstrained or robustly near rank-two centers) iff $n_1$ is even with at least three even\n> cyclic sign-change gaps, every intermediate width is $\\ge 4$, and the last width is $\\ge 2$.\n> Narrower bottlenecks obey exact sharp bounds, and any recurrent width $\\ge 4$ allows all-depth\n> tying. [Theorem context: For every depth L = d + 1 >= 2, positive width profile w 0, ..., w d, strictly increasing slopes t, and +/-1 signs s: (1) every network has finitely many break points and at most fullBound w d sectors; (2) the combinatorial and width criterion Qualifies, w j >= 4 for 1 <= j < d, w d >= 2 is equivalent to unconstrained saturation and to robust ambient saturation around rank-two centers; (3) when Qualifies holds, the four single-bottleneck narrow-width formulas are the exact greatest elements of achievable sector counts under their respective width hypotheses; and (4) for every recurrent width k >= 4, Qualifies is equivalent to all-depth uniform-radius robust saturation with a rank-two entry center and a single rank-two recurrent center.]",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "lean_statement_sha256": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.planar_sector_saturation_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "> For every depth $L \\ge 2$, every width profile $(n_1, n_2, \\dots, n_L) \\in \\mathbb{Z}_{\\ge 1}^L$,\n> all real matrices $W_j$ ($2 \\le j \\le L$), and every $c \\in \\mathbb{R}^{n_L}$,\n> $N(c^T h_L) \\le 2 n_1 \\prod_{j=2}^L (n_j + 1)$. [Theorem context: For every depth L = d + 1 >= 2, positive width profile w 0, ..., w d, strictly increasing slopes t, and +/-1 signs s: (1) every network has finitely many break points and at most fullBound w d sectors; (2) the combinatorial and width criterion Qualifies, w j >= 4 for 1 <= j < d, w d >= 2 is equivalent to unconstrained saturation and to robust ambient saturation around rank-two centers; (3) when Qualifies holds, the four single-bottleneck narrow-width formulas are the exact greatest elements of achievable sector counts under their respective width hypotheses; and (4) for every recurrent width k >= 4, Qualifies is equivalent to all-depth uniform-radius robust saturation with a rank-two entry center and a single rank-two recurrent center.]",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "lean_statement_sha256": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.planar_sector_saturation_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "> The following three conditions are equivalent: (W) Combinatorial and Width-Threshold Criterion;\n> (U) Unconstrained Saturation; (R) Robust Ambient Neighborhood Saturation around Rank-Two Centers. [Theorem context: For every depth L = d + 1 >= 2, positive width profile w 0, ..., w d, strictly increasing slopes t, and +/-1 signs s: (1) every network has finitely many break points and at most fullBound w d sectors; (2) the combinatorial and width criterion Qualifies, w j >= 4 for 1 <= j < d, w d >= 2 is equivalent to unconstrained saturation and to robust ambient saturation around rank-two centers; (3) when Qualifies holds, the four single-bottleneck narrow-width formulas are the exact greatest elements of achievable sector counts under their respective width hypotheses; and (4) for every recurrent width k >= 4, Qualifies is equivalent to all-depth uniform-radius robust saturation with a rank-two entry center and a single rank-two recurrent center.]",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "lean_statement_sha256": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.planar_sector_saturation_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "For every depth L = d + 1 >= 2 and positive width profile w 0, ..., w d, there exists a pairwise non-parallel real first layer A, unconstrained matrices W, and readout c attaining fullBound w d sectors if and only if w 0 is even with w 0 >= 6, w j >= 4 for all 1 <= j < d, and w d >= 2.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.widths_only_classification",
+      "lean_statement_sha256": "bc1a9d15dbf926089dbf90352e1b93ae50191aad3fdc9fba2cdb2f180333b024",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.widths_only_classification_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "For every positive width n and +/-1 sign vector s: the number of marks modulo n is odd and between 1 and n; from every mark there is a unique cyclic gap in {1, ..., n} to the next mark; the cyclic gaps sum to n; evenGaps >= 3 forces n >= 6; when n is even, evenGaps is odd (so failing >= 3 means evenGaps = 1); and at n = 6, evenGaps >= 3 holds if and only if there are 3 marks and every cyclic gap equals 2.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.marks_and_gaps",
+      "lean_statement_sha256": "09f39a746c8364263690fcaac51e04996a6b3172d72cdd6dfc63beaf5ed69533",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.marks_and_gaps_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "> Then $n_1$ is even and $E(s) \\ge 3$ if and only if there exist a rank-two entry center\n> $W_{\\mathrm{in}}$, a **single** rank-two recurrent center $W_{\\mathrm{rec}}$, a readout vector\n> $v_w$, and a single **depth-independent** existential radius $\\epsilon > 0$ [...] such that for\n> **every** integer $L \\ge 2$ [...] $N(c^T h_L) = 2 n_1 (w + 1)^{L - 1}$. [Theorem context: For every depth L = d + 1 >= 2, positive width profile w 0, ..., w d, strictly increasing slopes t, and +/-1 signs s: (1) every network has finitely many break points and at most fullBound w d sectors; (2) the combinatorial and width criterion Qualifies, w j >= 4 for 1 <= j < d, w d >= 2 is equivalent to unconstrained saturation and to robust ambient saturation around rank-two centers; (3) when Qualifies holds, the four single-bottleneck narrow-width formulas are the exact greatest elements of achievable sector counts under their respective width hypotheses; and (4) for every recurrent width k >= 4, Qualifies is equivalent to all-depth uniform-radius robust saturation with a rank-two entry center and a single rank-two recurrent center.]",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "lean_statement_sha256": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.planar_sector_saturation_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "For a canonical first layer of positive width n with strictly increasing slopes t and +/-1 signs s: if a single n x n matrix W tied at every layer attains 2 n (n + 1)^d sectors at some depth L = d + 1 >= 2 with some readout c, then n is even, n >= 6, and Qualifies holds; conversely, whenever Qualifies holds, there exist a rank-two matrix W, readout v, and depth-independent radius eps > 0 such that all independent entrywise perturbations within eps attain 2 n (n + 1)^(e + 1) sectors for every e >= 0.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.single_matrix_tying",
+      "lean_statement_sha256": "047c6d923837f2184e190bcf8174f88f2771261516917079d7dbe958544425ca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.single_matrix_tying_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "For a canonical first layer of positive width n, recurrent width k >= 4, and final width m >= 2, Qualifies holds if and only if there exist rank-two centers W_in, W_rec, W_out, a readout c*, and a depth-independent radius eps > 0 such that all independent perturbations within eps attain 2 n (k + 1)^(e + 1) (m + 1) sectors at every depth e + 3 (e >= 0).",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width",
+      "lean_statement_sha256": "8a5198fdd9eefb5e814296d5fad8e17380196c058ca38ecbf30f9f77d114f09c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.recurrent_tying_free_last_width_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "For depth L = d + 1 >= 2, positive widths w 0, ..., w d, canonical first layer (t, s), matrices W, readout c, and layer index j < d: if rank(W j) <= 1 then sectors <= 4 w 0 prod_{i != j} (w (i + 1) + 1); consequently, whenever w (j + 1) >= 2 and fullBound w d is attained, rank(W j) >= 2.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.rank_one_barrier",
+      "lean_statement_sha256": "1d022ac5780d2eca3ea27f8aec7d3613ed4e07cb3d027dc92374ef8b6715c94c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.rank_one_barrier_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "On any closed arc of S^1 of angular length in (0, pi), for any 1 <= m <= 3 linear forms l_i and weights u_i: on any finite partition into closed sub-arcs where every l_i has constant weak sign, at most m - 1 sub-arcs have strictly opposite signs of hingeSum u l at their endpoints; and when m = 3, no four strictly increasing angles in the arc have strictly alternating signs of hingeSum u l.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+      "lean_statement_sha256": "9d28d714acf7b1254027ec6d71a278e4b2d2fcd37cab7fe3ed51e49788db78e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.convexity_barrier_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "For every m >= 4 and any closed arc of S^1 of angular length in (0, pi), there exist m linear forms l_i, weights u_i, and strictly increasing partition angles from alpha to beta such that the i-th interior partition point is the only zero of l_i on the arc, and hingeSum u l has strictly opposite signs at the endpoints of all m + 1 sub-arcs.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges",
+      "lean_statement_sha256": "b3dd9c311c923da728661df2ef2bf4a2a9a1c695235d94f0f3a5a583686f905a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.alternation_with_four_hinges_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "For depth e + 2 (e >= 0), positive widths with w (e + 1) = 1, and canonical first layer (t, s): every network has at most 3 w 0 prod_{i < e} (w (i + 1) + 1) sectors (3/4 of fullBound); whenever Qualifies holds and w j >= 4 for all 1 <= j <= e, this bound is robustly attained on an ambient open box around centers with rank 2 for the weight matrices W 0, ..., W (e - 1) and rank 1 for W e.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.last_width_one",
+      "lean_statement_sha256": "977893190cab3e4a92ccbe68fc838cee86d93123d1e81150036a6f027ef7cfa1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.last_width_one_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 1 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 3 w 0 prod_{i < q} (w (i + 1) + 1) sectors independently of later widths; whenever Qualifies holds and w j >= 4 for all 1 <= j <= q, this bound is robustly attained on an ambient open box around centers.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.intermediate_width_one",
+      "lean_statement_sha256": "6ccbe33c93d0977d6277316c23341fb807a0e7f15d356d78683655884506244f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_one_nonvacuous"
+    },
+    {
+      "id": "C14a",
+      "claim_id": "C14a",
+      "is_main": false,
+      "informal_statement": "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 2 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 2 w 0 (prod_{i < q} (w (i + 1) + 1)) (2 + prod_{q < i < d} (w (i + 1) + 1)) sectors; whenever Qualifies holds, w j >= 4 for all intermediate j != q + 1, and w d >= 2, this bound is robustly attained around rank-two centers.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.intermediate_width_two",
+      "lean_statement_sha256": "ab792549b6ab3bd94493776eb60e362d13a83ae1f4304c3d6b8cd63bc0af628b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_two_nonvacuous"
+    },
+    {
+      "id": "C14b",
+      "claim_id": "C14b",
+      "is_main": false,
+      "informal_statement": "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 3 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 4 w 0 (prod_{i < q} (w (i + 1) + 1)) (1 + prod_{q < i < d} (w (i + 1) + 1)) sectors; whenever Qualifies holds, w j >= 4 for all intermediate j != q + 1, and w d >= 2, this bound is robustly attained around rank-two centers.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.intermediate_width_three",
+      "lean_statement_sha256": "430b5a37dd6246a7ffb445ed2e379ee09ad49a9c14a70f94905c2e71a416ebf6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.intermediate_width_three_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "For any real n x 2 matrix A with pairwise non-parallel rows, there exist a rotation angle theta, a permutation sigma, positive row scales alpha_i > 0, strictly increasing slopes t, and +/-1 signs s such that planarLayer A z i = alpha_i * firstLayer t s (rotate theta z) (sigma i) for all z and i; the map absorb sigma alpha on the weights is a bijection that preserves the rank of W 0, and at every depth L = d + 1 >= 2 the network with first layer A and weights W has as many sectors as the canonical network with weights absorb sigma alpha W.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.canonical_first_layer",
+      "lean_statement_sha256": "bdce9d5f67ceb8e4b1e3a5ebc5e71a4d9499894c1a829236b72e14b3961be565",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.canonical_first_layer_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "For every depth L = d + 1 >= 2, positive widths w 0, ..., w d, arbitrary real first layer A, matrices W, and readout c: (1) breakPoints is finite and sectors <= fullBound w d; (2) rank(A) <= 1 implies sectors <= 2 and 4 <= fullBound w d; (3) rank(A) = 2 and not NonParallel A imply the first-layer break set is finite of cardinality at most 2 w 0 - 2 and sectors + 2 prod_{i < d} (w (i + 1) + 1) <= fullBound w d; and (4) not NonParallel A implies sectors < fullBound w d.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+      "lean_statement_sha256": "6ad669928a4dc35f40770f5258e555cbbf290be38207b9256ab4338e56e2a1e9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.arbitrary_first_layer_nonvacuous"
+    },
+    {
+      "id": "C17a",
+      "claim_id": "C17a",
+      "is_main": false,
+      "informal_statement": "At depth 1, for every positive width n, strictly increasing slopes t, +/-1 signs s, and readout c with every c_i != 0, the depth-one network has exactly 2 n linear sectors.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.depth_one_sectors",
+      "lean_statement_sha256": "b4b3170055f854342944dc19f881b529ff67e7e79c3582b307e043510eac30bc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.depth_one_sectors_nonvacuous"
+    },
+    {
+      "id": "C17b",
+      "claim_id": "C17b",
+      "is_main": false,
+      "informal_statement": "For every depth L = d + 1 >= 1, width profile w, real first layer A, matrices W, and readout c, generalNet w A W d c is continuous on R^2 and positively homogeneous of degree 1; the same holds for canonical net w t s W d c.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.network_regularity",
+      "lean_statement_sha256": "1d1a0ed9d7e9715a4119a9b95cfb6d8cf229142c5415103781b606efc8f20a8f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.network_regularity_nonvacuous"
+    },
+    {
+      "id": "C17c",
+      "claim_id": "C17c",
+      "is_main": false,
+      "informal_statement": "For every continuous function f : R^2 -> R whose breakPoints set on S^1 is finite, sectors f equals the number of maximal connected subsets of S^1 on which f agrees with a single linear form.",
+      "lean_theorem": "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs",
+      "lean_statement_sha256": "aca69768733fda6b0bfae84ecba0869b75609c29eb4af80e32c8e4da671cdf10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PlanarReluRobustTiedSectorSaturation.Sanity.sectors_eq_maximal_arcs_nonvacuous"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.tiedWidth",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Theorem 1(III.1), recurrent width profile.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Index zero has value n and every successor index has value k. Both arguments are natural numbers without lower bounds."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.counts",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 4, attainment.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A natural number belongs if some weight family and readout give that sector count for the fixed w, t, s and d."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.net",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Setting and Definitions, item 4, bias-free network recurrence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The readout receives the vector computed by firstLayer from t, s and the planar input. No constraints on t or s are built into this composition."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.firstLayer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 1, first-layer rows.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Coordinate i is max(0, sᵢ(y − tᵢx)). The real vectors t and s carry no order or sign hypotheses."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.readout",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, §6.2.2.1 on linear output units. Setting and Definitions, item 4, scalar output.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the sum of cᵢ times coordinate i of the hidden vector at d, evaluated from x. An empty sum gives zero."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.hiddenLayer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Setting and Definitions, item 4, bias-free network recurrence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Index zero returns the supplied vector x. The successor of j applies the rectified layer with matrix W j to the value at j."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.layer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Setting and Definitions, item 4, bias-free network recurrence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each output coordinate is the maximum of zero and the corresponding entry of the matrix-vector product."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.Weights",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 4, bias-free network recurrence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At each natural index j the family supplies a real matrix with w(j + 1) rows and w(j) columns. The type imposes no rank or width bounds."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.sectors",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 5, linear-sector count.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The maximum of one and the natural cardinality of the break set gives one for an empty set and also for an infinite set, since Set.ncard assigns zero to the latter."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.breakPoints",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 5, linear-sector count.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A circle point belongs when no real linear form agrees with f throughout a relative neighborhood of the point. There is no finiteness or continuity premise."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.unitCircle",
+      "discipline": "stat-ml",
+      "canonical_reference": "Abramson, Algebra and Trigonometry 2e, OpenStax, §5.2 on the unit circle. Setting and Definitions, item 5, linear-sector count.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The set consists of real pairs whose squared coordinates sum to one."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.RobustAt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 6, and Theorem 1(II), condition (R).",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "One positive radius must preserve the count N for every weight family and readout satisfying strict entrywise inequalities at indices j below d and at every readout coordinate. No rank condition occurs in the predicate."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.Qualifies",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Theorem 1(II), condition (W), item 1.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The conjunction requires even n and at least three even gaps. It takes a proof that n is positive and a real vector s."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.evenGaps",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 3, antiperiodic extension and gaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The count is the number of marked representatives admitting an even first-return distance. Each qualifying representative contributes one."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.marks",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 3, antiperiodic extension and gaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite set filters indices from zero through n − 1 by the Mark predicate."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.Mark",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 3, antiperiodic extension and gaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The predicate compares the extended values at k and k + 1 for inequality, including comparisons across a block boundary."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 3, antiperiodic extension and gaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For n > 0 the quotient of k by n determines the power of −1 and the remainder selects the entry of s. The entries may be arbitrary reals."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.IsGap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 3, antiperiodic extension and gaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The offset g must be positive, k + g must be marked and all smaller positive offsets must be unmarked. The predicate does not require k to be marked."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.fullBound",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Theorem 1(I), universal sector bound.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Twice w(0) multiplies the product of w(i + 1) + 1 for i below d. The empty product is one."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.generalNet",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Setting and Definitions, item 4, bias-free network recurrence.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The readout starts from planarLayer with the supplied real two-column matrix A. No row independence test is imposed."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.planarLayer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Setting and Definitions, item 1, first-layer rows.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each row acts on the two real coordinates by its dot product followed by the positive part. The rows are arbitrary."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.NonParallel",
+      "discipline": "stat-ml",
+      "canonical_reference": "Axler, Linear Algebra Done Right, Springer, §2A on linear independence. Setting and Definitions, item 1, first-layer rows.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every row must be nonzero and each distinct pair must have nonzero two-by-two determinant. The first test also applies to a single row."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.hingeSum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, especially §6.3.1 on rectified linear units. Theorem 2(I), signed combination of hinges.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The function sums uᵢ times the positive part of each planar linear form at z. The coefficients are unrestricted and the empty sum is zero."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.direction",
+      "discipline": "stat-ml",
+      "canonical_reference": "Abramson, Algebra and Trigonometry 2e, OpenStax, §5.2 on the unit circle. Theorem 2(I), angular parametrization of the circle.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The angle φ maps to the ordered pair of its cosine and sine, with no restriction on φ."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.absorb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. Setting and Definitions, item 1, first-layer rows.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At matrix index zero, column b comes from the inverse permutation applied to b and is multiplied by the scale at that original index. Later matrices are unchanged. The scales are arbitrary reals."
+    },
+    {
+      "decl": "PlanarReluRobustTiedSectorSaturation.rotate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Lay, Linear Algebra and Its Applications, Pearson, §1.9 on matrices of linear transformations. Setting and Definitions, item 1, first-layer rows.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The map sends (x,y) to (x cos θ − y sin θ, x sin θ + y cos θ) for any real angle θ."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.RobustAt",
+      "kind": "nat_truncating_sub",
+      "justification": "The two subtractions compare real matrix and vector entries inside absolute values. Both signs of an error count."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+      "kind": "junk_value_api",
+      "justification": "The union of coordinate break sets has an explicit finiteness conjunct in the rank-two degenerate case, and the output break set is finite in the first conjunct."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+      "kind": "junk_value_api",
+      "justification": "The set being counted is a subset of Fin r. Only negative endpoint products enter the count."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.firstLayer",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtracted slope product and the second coordinate are real. The difference can be negative before multiplication and rectification."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+      "kind": "nat_truncating_sub",
+      "justification": "The entry, recurrent and readout discrepancies are absolute values of real differences. Natural subtraction does not occur in those bounds."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width",
+      "kind": "nat_truncating_sub",
+      "justification": "The differences for the entry, recurrent and output matrices and the readout are all in ℝ, with absolute values taken before comparison."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.sectors",
+      "kind": "junk_value_api",
+      "justification": "An infinite break set would give one sector. The canonical and general bounds prove finiteness for the stated deep networks. The depth-one proof identifies finitely many rays and its count 2n exceeds one. Uniform tying also gives counts above one."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs",
+      "kind": "junk_value_api",
+      "justification": "The input break set is finite by hypothesis. The proof counts the whole circle or enumerates maximal arcs, ruling out a lone break. An infinite family on the right would give zero, inconsistent with the positive left side."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "kind": "division_operator",
+      "justification": "The natural quotient counts whole blocks of length n. The argument hn proves n > 0 and the quotient determines the sign flip."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+      "kind": "modulo_operator",
+      "justification": "The same positive length n bounds the remainder by Nat.mod_lt, so indexing s is valid even at multiples of n."
+    },
+    {
+      "declaration": "PlanarReluRobustTiedSectorSaturation.single_matrix_tying",
+      "kind": "nat_truncating_sub",
+      "justification": "Each copy is compared with M and each readout entry with v by real subtraction, so the error bounds are two-sided."
+    }
+  ]
+}

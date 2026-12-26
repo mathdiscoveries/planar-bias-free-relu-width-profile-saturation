@@ -1,0 +1,102 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "c1a8ae84af015ce5900b0a004b05f6d3d355cd4cdc3d0b96ff0b79c1a87c8c4d",
+    "lake-manifest.json": "5700b5c7073053ed26c8664c892b46843f5b32e9e5ac2b47871ddedca394f8a3",
+    "lakefile.toml": "6427afb9fca132012263dd9aaeb49402e727e9471fcc0504d35aeecf18eae6df",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "073d4dce78eada064531f5cf6fce05dfa4a1b9588a9d6e3c20383e44ee40cd26",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.sectors",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PlanarReluRobustTiedSectorSaturation.signExt",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      }
+    ],
+    "nonvacuity": {
+      "PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges": "∃ (m : ℕ) (_ : 4 ≤ m) (α : ℝ) (β : ℝ) (_ : α < β) (_ : β < α + Real.pi), True",
+      "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer": "∃ (w : ℕ → ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : ∀ j ≤ d, 0 < w j) (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ), True",
+      "PlanarReluRobustTiedSectorSaturation.canonical_first_layer": "∃ (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (_ : PlanarReluRobustTiedSectorSaturation.NonParallel A), True",
+      "PlanarReluRobustTiedSectorSaturation.convexity_barrier": "∃ (m : ℕ) (_ : 1 ≤ m) (_ : m ≤ 3) (α : ℝ) (β : ℝ) (_ : α < β) (_ : β < α + Real.pi) (l : Fin m → ℝ × ℝ →ₗ[ℝ] ℝ) (u : Fin m → ℝ), True",
+      "PlanarReluRobustTiedSectorSaturation.depth_one_sectors": "∃ (n : ℕ) (_ : 0 < n) (t : Fin n → ℝ) (s : Fin n → ℝ) (c : Fin n → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin n), s i = 1 ∨ s i = -1) (_ : ∀ (i : Fin n), c i ≠ 0), True",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_one": "∃ (w : ℕ → ℕ) (d : ℕ) (q : ℕ) (_ : q + 1 < d) (_ : ∀ j ≤ d, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) (_ : w (q + 1) = 1), True",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_three": "∃ (w : ℕ → ℕ) (d : ℕ) (q : ℕ) (_ : q + 1 < d) (_ : ∀ j ≤ d, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) (_ : w (q + 1) = 3), True",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_two": "∃ (w : ℕ → ℕ) (d : ℕ) (q : ℕ) (_ : q + 1 < d) (_ : ∀ j ≤ d, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) (_ : w (q + 1) = 2), True",
+      "PlanarReluRobustTiedSectorSaturation.last_width_one": "∃ (w : ℕ → ℕ) (e : ℕ) (_ : ∀ j ≤ e + 1, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) (_ : w (e + 1) = 1), True",
+      "PlanarReluRobustTiedSectorSaturation.marks_and_gaps": "∃ (n : ℕ) (_ : 0 < n) (s : Fin n → ℝ) (_ : ∀ (i : Fin n), s i = 1 ∨ s i = -1), True",
+      "PlanarReluRobustTiedSectorSaturation.network_regularity": "∃ (w : ℕ → ℕ) (A : Matrix (Fin (w 0)) (Fin 2) ℝ) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (d : ℕ) (c : Fin (w d) → ℝ), True",
+      "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation": "∃ (w : ℕ → ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : ∀ j ≤ d, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1), True",
+      "PlanarReluRobustTiedSectorSaturation.rank_one_barrier": "∃ (w : ℕ → ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : ∀ j ≤ d, 0 < w j) (t : Fin (w 0) → ℝ) (s : Fin (w 0) → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin (w 0)), s i = 1 ∨ s i = -1) (W : PlanarReluRobustTiedSectorSaturation.Weights w) (c : Fin (w d) → ℝ) (j : ℕ) (_ : j < d), True",
+      "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width": "∃ (n : ℕ) (k : ℕ) (m : ℕ) (_ : 0 < n) (_ : 4 ≤ k) (_ : 2 ≤ m) (t : Fin n → ℝ) (s : Fin n → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin n), s i = 1 ∨ s i = -1), True",
+      "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs": "∃ (f : ℝ × ℝ → ℝ) (_ : Continuous f) (_ : (PlanarReluRobustTiedSectorSaturation.breakPoints f).Finite), True",
+      "PlanarReluRobustTiedSectorSaturation.single_matrix_tying": "∃ (n : ℕ) (_ : 0 < n) (t : Fin n → ℝ) (s : Fin n → ℝ) (_ : StrictMono t) (_ : ∀ (i : Fin n), s i = 1 ∨ s i = -1), True",
+      "PlanarReluRobustTiedSectorSaturation.widths_only_classification": "∃ (w : ℕ → ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : ∀ j ≤ d, 0 < w j), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges": "b3dd9c311c923da728661df2ef2bf4a2a9a1c695235d94f0f3a5a583686f905a",
+      "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer": "6ad669928a4dc35f40770f5258e555cbbf290be38207b9256ab4338e56e2a1e9",
+      "PlanarReluRobustTiedSectorSaturation.canonical_first_layer": "bdce9d5f67ceb8e4b1e3a5ebc5e71a4d9499894c1a829236b72e14b3961be565",
+      "PlanarReluRobustTiedSectorSaturation.convexity_barrier": "9d28d714acf7b1254027ec6d71a278e4b2d2fcd37cab7fe3ed51e49788db78e6",
+      "PlanarReluRobustTiedSectorSaturation.depth_one_sectors": "b4b3170055f854342944dc19f881b529ff67e7e79c3582b307e043510eac30bc",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_one": "6ccbe33c93d0977d6277316c23341fb807a0e7f15d356d78683655884506244f",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_three": "430b5a37dd6246a7ffb445ed2e379ee09ad49a9c14a70f94905c2e71a416ebf6",
+      "PlanarReluRobustTiedSectorSaturation.intermediate_width_two": "ab792549b6ab3bd94493776eb60e362d13a83ae1f4304c3d6b8cd63bc0af628b",
+      "PlanarReluRobustTiedSectorSaturation.last_width_one": "977893190cab3e4a92ccbe68fc838cee86d93123d1e81150036a6f027ef7cfa1",
+      "PlanarReluRobustTiedSectorSaturation.marks_and_gaps": "09f39a746c8364263690fcaac51e04996a6b3172d72cdd6dfc63beaf5ed69533",
+      "PlanarReluRobustTiedSectorSaturation.network_regularity": "1d1a0ed9d7e9715a4119a9b95cfb6d8cf229142c5415103781b606efc8f20a8f",
+      "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation": "4beb6fd3df263b1f575d2f10f6afd8d5be0981fa284ee1caff792774e79bf08c",
+      "PlanarReluRobustTiedSectorSaturation.rank_one_barrier": "1d022ac5780d2eca3ea27f8aec7d3613ed4e07cb3d027dc92374ef8b6715c94c",
+      "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width": "8a5198fdd9eefb5e814296d5fad8e17380196c058ca38ecbf30f9f77d114f09c",
+      "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs": "aca69768733fda6b0bfae84ecba0869b75609c29eb4af80e32c8e4da671cdf10",
+      "PlanarReluRobustTiedSectorSaturation.single_matrix_tying": "047c6d923837f2184e190bcf8174f88f2771261516917079d7dbe958544425ca",
+      "PlanarReluRobustTiedSectorSaturation.widths_only_classification": "bc1a9d15dbf926089dbf90352e1b93ae50191aad3fdc9fba2cdb2f180333b024"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PlanarReluRobustTiedSectorSaturation"
+}

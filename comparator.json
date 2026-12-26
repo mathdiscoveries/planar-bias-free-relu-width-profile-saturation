@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlanarReluRobustTiedSectorSaturation.planar_sector_saturation",
+    "PlanarReluRobustTiedSectorSaturation.widths_only_classification",
+    "PlanarReluRobustTiedSectorSaturation.marks_and_gaps",
+    "PlanarReluRobustTiedSectorSaturation.single_matrix_tying",
+    "PlanarReluRobustTiedSectorSaturation.recurrent_tying_free_last_width",
+    "PlanarReluRobustTiedSectorSaturation.rank_one_barrier",
+    "PlanarReluRobustTiedSectorSaturation.last_width_one",
+    "PlanarReluRobustTiedSectorSaturation.intermediate_width_one",
+    "PlanarReluRobustTiedSectorSaturation.intermediate_width_two",
+    "PlanarReluRobustTiedSectorSaturation.intermediate_width_three",
+    "PlanarReluRobustTiedSectorSaturation.convexity_barrier",
+    "PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges",
+    "PlanarReluRobustTiedSectorSaturation.canonical_first_layer",
+    "PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer",
+    "PlanarReluRobustTiedSectorSaturation.depth_one_sectors",
+    "PlanarReluRobustTiedSectorSaturation.network_regularity",
+    "PlanarReluRobustTiedSectorSaturation.sectors_eq_maximal_arcs"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

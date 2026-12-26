@@ -1,0 +1,314 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Width-Profile Classification and Narrow-Width Bounds for Planar Bias-Free ReLU Sector Saturation"
+  description: "We classify arbitrary-width deep bias-free planar ReLU networks that saturate the universal angular linear-sector upper bound 2 n_1 prod_{j=2}^L (n_j + 1) for depth L >= 2. For a fixed canonical first layer with pairwise non-parallel rows, saturation holds unconstrained or robustly on an ambient open neighborhood of rank-two centers if and only if n_1 is even with at least three even cyclic sign-change gaps, every intermediate width satisfies n_j >= 4, and the final width satisfies n_L >= 2. We also formalize all-depth uniform-radius recurrent weight tying for every recurrent width w >= 4 when the first layer satisfies this condition, the layerwise rank-one barrier, the local convexity-decomposition barrier for at most three hinges, and exact robustly attained bounds for single narrow bottlenecks of width 1, 2, or 3 when the first layer and the other widths meet these conditions. Lean proves 17 of 17 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/planar-bias-free-relu-width-profile-saturation"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.MG", "math.CO"]
+  msc2020: ["68T07", "52B11", "26B35"]
+
+sources:
+  - title: "Width-Profile Classification and Narrow-Width Bounds for Planar Bias-Free ReLU Sector Saturation"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25661044"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25661044"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion archive page. The theorems compared here are stated and proved there. The universal upper bound is credited to arXiv:1611.01491. The equal-width case (single_matrix_tying) comes from an unpublished first version of the same work. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/planar-bias-free-relu-width-profile-saturation."
+  - title: "Bounding and Counting Linear Regions of Deep Neural Networks"
+    authors:
+      - "Thiago Serra"
+      - "Christian Tjandraatmadja"
+      - "Srikumar Ramalingam"
+    id: "https://arxiv.org/abs/1711.02114"
+    type: paper
+    location: "arXiv:1711.02114, Theorem 7"
+    relationship: background
+    author_endorsement: n/a
+    note: "Linear-region upper bounds and exact affine product constructions on a line with biases."
+  - title: "Spline Representation and Redundancies of One-Dimensional ReLU Neural Network Models"
+    authors:
+      - "Gerlind Plonka"
+      - "Yannick Riebe"
+      - "Yurii Kolomoitsev"
+    id: "https://arxiv.org/abs/2207.14609"
+    type: paper
+    location: "arXiv:2207.14609"
+    relationship: background
+    author_endorsement: n/a
+    note: "One-dimensional continuous piecewise linear spline representations with affine terms."
+  - title: "The Upper Bound on Knots in Neural Networks"
+    authors:
+      - "Kevin K. Chen"
+    id: "https://arxiv.org/abs/1611.09448"
+    type: paper
+    location: "arXiv:1611.09448, Theorem 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sharp upper bound on knots for scalar-input ReLU networks with biases."
+  - title: "On the Expressive Power of Neural Networks"
+    authors:
+      - "Jan Holstermann"
+    id: "https://arxiv.org/abs/2306.00145"
+    type: paper
+    location: "arXiv:2306.00145, Theorem 1.8"
+    relationship: background
+    author_endorsement: n/a
+    note: "Exact knot counts for scalar-input affine ReLU networks with narrow hidden widths."
+  - title: "When Are Bias-Free ReLU Networks Effectively Linear Networks?"
+    authors:
+      - "Yedi Zhang"
+      - "Andrew Saxe"
+      - "Peter E. Latham"
+    id: "https://arxiv.org/abs/2406.12615"
+    type: paper
+    location: "arXiv:2406.12615, Theorem 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Linear-plus-even decomposition for shallow bias-free ReLU networks."
+  - title: "Benefits of depth in neural networks"
+    authors:
+      - "Matus Telgarsky"
+    id: "https://arxiv.org/abs/1602.04485"
+    type: paper
+    location: "arXiv:1602.04485, Theorem 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "Depth separation by repeated sawtooth folding with few distinct parameters."
+  - title: "Tropical Geometry of Deep Neural Networks"
+    authors:
+      - "Liwen Zhang"
+      - "Gregory Naitzat"
+      - "Lek-Heng Lim"
+    id: "https://arxiv.org/abs/1805.07091"
+    type: paper
+    location: "arXiv:1805.07091, Theorem 6.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Tropical-geometric upper bounds on linear regions of deep feedforward ReLU networks."
+  - title: "Toric geometry of ReLU neural networks"
+    authors:
+      - "Yaoying Fu"
+    id: "https://arxiv.org/abs/2509.05894"
+    type: paper
+    location: "arXiv:2509.05894, Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Toric characterization of reduced representations for shallow bias-free ReLU networks."
+  - title: "Sharp bounds for the number of regions of maxout networks and vertices of Minkowski sums"
+    authors:
+      - "Guido Montúfar"
+      - "Yue Ren"
+      - "Leon Zhang"
+    id: "https://arxiv.org/abs/2104.08135"
+    type: paper
+    location: "arXiv:2104.08135, Theorem 3.12"
+    relationship: background
+    author_endorsement: n/a
+    note: "Asymptotically sharp region bounds for biasless maxout networks via Minkowski sums."
+  - title: "A complete characterization of the expressivity of shallow, bias-free ReLU networks"
+    authors:
+      - "Jamie Simon"
+    id: "https://jamiesimon.io/blog/the-expressivity-of-shallow-relu-nets/"
+    type: web discussion
+    location: "Web page"
+    relationship: background
+    author_endorsement: n/a
+    note: "Linear-plus-even characterization for shallow bias-free ReLU networks."
+  - title: "Gaussian Perturbations in ReLU Networks and the Arrangement of Activation Regions"
+    authors:
+      - "Bálint Daróczy"
+    id: "https://doi.org/10.3390/math10071123"
+    type: paper
+    location: "Mathematics 10(7), 1123 (2022), Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Perturbation sensitivity and activation-region arrangements in ReLU networks (URL: https://www.mdpi.com/2227-7390/10/7/1123)."
+  - title: "Complexity of Linear Regions in Deep Networks"
+    authors:
+      - "Boris Hanin"
+      - "David Rolnick"
+    id: "https://arxiv.org/abs/1901.09021"
+    type: paper
+    location: "arXiv:1901.09021, Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Average-case linear-region growth along one-dimensional subspaces at initialization."
+  - title: "Feedforward neural networks with ReLU activation functions are linear splines"
+    authors:
+      - "Magnus Hansson"
+      - "Christoffer Olsson"
+    id: "https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=8929048&fileOId=8929050"
+    type: other
+    location: "Lund University Bachelor Thesis (2017)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Univariate linear-spline knot counting for feedforward ReLU networks with biases."
+  - title: "Nonlinear Approximation and (Deep) ReLU Networks"
+    authors:
+      - "Ingrid Daubechies"
+      - "Ronald DeVore"
+      - "Swann Foucart"
+      - "Boris Hanin"
+      - "Guergana Petrova"
+    id: "https://arxiv.org/abs/1905.02199"
+    type: paper
+    location: "arXiv:1905.02199, Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Nonlinear approximation classes for univariate functions via deep ReLU networks."
+  - title: "Understanding Deep Neural Networks with Rectified Linear Units"
+    authors:
+      - "Raman Arora"
+      - "Amitabh Basu"
+      - "Poorya Mianjy"
+      - "Anirbit Mukherjee"
+    id: "https://arxiv.org/abs/1611.01491"
+    type: paper
+    location: "arXiv:1611.01491, Lemma D.5"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Layer by layer count of the pieces of a scalar-input ReLU network. The formalization adapts its counting step to arcs of the circle. This proves the universal upper bound in part (1) of planar_sector_saturation and part (1) of arbitrary_first_layer."
+  - title: "Nearly-Tight Bounds on Linear Regions of Piecewise Linear Neural Networks"
+    authors:
+      - "Qiang Hu"
+      - "Hao Zhang"
+    id: "https://arxiv.org/abs/1810.13192"
+    type: paper
+    location: "arXiv:1810.13192, Theorem 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "General upper bound for the number of linear regions."
+  - title: "Using activation histograms to bound the number of affine regions in ReLU feed-forward neural networks"
+    authors:
+      - "Peter Hinz"
+    id: "https://arxiv.org/abs/2103.17174"
+    type: paper
+    location: "arXiv:2103.17174, Theorem 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "General upper bounds for the number of affine regions."
+  - title: "On the Number of Regions of Piecewise Linear Neural Networks"
+    authors:
+      - "Alexis Goujon"
+      - "Arian Etemadi"
+      - "Michael Unser"
+    id: "https://arxiv.org/abs/2206.08615"
+    type: paper
+    location: "arXiv:2206.08615, Theorem 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "General upper bound for the number of convex linear regions."
+  - title: "The Geometry of Limits in ReLU Network Function Spaces"
+    authors:
+      - "Kathryn A. Lindsey"
+    id: "https://arxiv.org/abs/2610.33779"
+    type: paper
+    location: "arXiv:2610.33779, Corollary 3.9 and Lemma 6.5"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower semicontinuity of the number of convex pieces, and planar networks without biases at small widths."
+  - title: "Tight Asymptotic Bounds on the Maximum Number of Linear Regions of Piecewise-Linear Kolmogorov-Arnold networks"
+    authors:
+      - "Ye Su"
+      - "Yong Liu"
+    id: "https://arxiv.org/abs/2611.07973"
+    type: paper
+    location: "arXiv:2611.07973, Abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "Growth order of the maximal number of regions for another architecture."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "PlanarReluRobustTiedSectorSaturation"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "PlanarReluRobustTiedSectorSaturation/Verify.lean"
+  sanity_file: "PlanarReluRobustTiedSectorSaturation/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 17
+  exact_claims: 20
+  total_claims: 20
+  claims_counted_in: "PlanarReluRobustTiedSectorSaturation/receipt.json"
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 17 compared statements proved unconditionally in pure-kernel Lean 4 under their stated hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean 4 v4.35.0 and Mathlib v4.35.0 check the proofs and Verify.lean prints the axioms of all 17 compared theorems."
+      prompting_notes: "AI systems wrote and verified the Lean 4 formalization library, Challenge.lean/Solution.lean pair, and Sanity.lean witnesses."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting, and Lean 4 formalization. The Lean 4 kernel checked the implementation library and Verify.lean reported the axioms. Challenge.lean contains specification placeholders for the Palomar Comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "None on compared statements. Every compared statement is proved unconditionally with zero external hypotheses. Depth L >= 2 is indexed by d = L - 1 >= 1 and widths n_1, ..., n_L by w 0, ..., w d."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "PlanarReluRobustTiedSectorSaturation"
+  theorems:
+    - name: "planar_sector_saturation"
+      informal: "For every depth L = d + 1 >= 2, positive width profile w 0, ..., w d, strictly increasing slopes t, and +/-1 signs s: (1) every network has finitely many break points and at most fullBound w d sectors; (2) the combinatorial and width criterion Qualifies, w j >= 4 for 1 <= j < d, w d >= 2 is equivalent to unconstrained saturation and to robust ambient saturation around rank-two centers; (3) when Qualifies holds, the four single-bottleneck narrow-width formulas are the exact greatest elements of achievable sector counts under their respective width hypotheses; and (4) for every recurrent width k >= 4, Qualifies is equivalent to all-depth uniform-radius robust saturation with a rank-two entry center and a single rank-two recurrent center."
+    - name: "widths_only_classification"
+      informal: "For every depth L = d + 1 >= 2 and positive width profile w 0, ..., w d, there exists a pairwise non-parallel real first layer A, unconstrained matrices W, and readout c attaining fullBound w d sectors if and only if w 0 is even with w 0 >= 6, w j >= 4 for all 1 <= j < d, and w d >= 2."
+    - name: "marks_and_gaps"
+      informal: "For every positive width n and +/-1 sign vector s: the number of marks modulo n is odd and between 1 and n; from every mark there is a unique cyclic gap in {1, ..., n} to the next mark; the cyclic gaps sum to n; evenGaps >= 3 forces n >= 6; when n is even, evenGaps is odd (so failing >= 3 means evenGaps = 1); and at n = 6, evenGaps >= 3 holds if and only if there are 3 marks and every cyclic gap equals 2."
+    - name: "single_matrix_tying"
+      informal: "For a canonical first layer of positive width n with strictly increasing slopes t and +/-1 signs s: if a single n x n matrix W tied at every layer attains 2 n (n + 1)^d sectors at some depth L = d + 1 >= 2 with some readout c, then n is even, n >= 6, and Qualifies holds; conversely, whenever Qualifies holds, there exist a rank-two matrix W, readout v, and depth-independent radius eps > 0 such that all independent entrywise perturbations within eps attain 2 n (n + 1)^(e + 1) sectors for every e >= 0."
+    - name: "recurrent_tying_free_last_width"
+      informal: "For a canonical first layer of positive width n, recurrent width k >= 4, and final width m >= 2, Qualifies holds if and only if there exist rank-two centers W_in, W_rec, W_out, a readout c*, and a depth-independent radius eps > 0 such that all independent perturbations within eps attain 2 n (k + 1)^(e + 1) (m + 1) sectors at every depth e + 3 (e >= 0)."
+    - name: "rank_one_barrier"
+      informal: "For depth L = d + 1 >= 2, positive widths w 0, ..., w d, canonical first layer (t, s), matrices W, readout c, and layer index j < d: if rank(W j) <= 1 then sectors <= 4 w 0 prod_{i != j} (w (i + 1) + 1); consequently, whenever w (j + 1) >= 2 and fullBound w d is attained, rank(W j) >= 2."
+    - name: "last_width_one"
+      informal: "For depth e + 2 (e >= 0), positive widths with w (e + 1) = 1, and canonical first layer (t, s): every network has at most 3 w 0 prod_{i < e} (w (i + 1) + 1) sectors (3/4 of fullBound); whenever Qualifies holds and w j >= 4 for all 1 <= j <= e, this bound is robustly attained on an ambient open box around centers with rank 2 for the weight matrices W 0, ..., W (e - 1) and rank 1 for W e."
+    - name: "intermediate_width_one"
+      informal: "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 1 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 3 w 0 prod_{i < q} (w (i + 1) + 1) sectors independently of later widths; whenever Qualifies holds and w j >= 4 for all 1 <= j <= q, this bound is robustly attained on an ambient open box around centers."
+    - name: "intermediate_width_two"
+      informal: "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 2 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 2 w 0 (prod_{i < q} (w (i + 1) + 1)) (2 + prod_{q < i < d} (w (i + 1) + 1)) sectors; whenever Qualifies holds, w j >= 4 for all intermediate j != q + 1, and w d >= 2, this bound is robustly attained around rank-two centers."
+    - name: "intermediate_width_three"
+      informal: "For depth L = d + 1 >= 3, positive widths with w (q + 1) = 3 at an intermediate index q + 1 < d, and canonical first layer (t, s): every network has at most 4 w 0 (prod_{i < q} (w (i + 1) + 1)) (1 + prod_{q < i < d} (w (i + 1) + 1)) sectors; whenever Qualifies holds, w j >= 4 for all intermediate j != q + 1, and w d >= 2, this bound is robustly attained around rank-two centers."
+    - name: "convexity_barrier"
+      informal: "On any closed arc of S^1 of angular length in (0, pi), for any 1 <= m <= 3 linear forms l_i and weights u_i: on any finite partition into closed sub-arcs where every l_i has constant weak sign, at most m - 1 sub-arcs have strictly opposite signs of hingeSum u l at their endpoints; and when m = 3, no four strictly increasing angles in the arc have strictly alternating signs of hingeSum u l."
+    - name: "alternation_with_four_hinges"
+      informal: "For every m >= 4 and any closed arc of S^1 of angular length in (0, pi), there exist m linear forms l_i, weights u_i, and strictly increasing partition angles from alpha to beta such that the i-th interior partition point is the only zero of l_i on the arc, and hingeSum u l has strictly opposite signs at the endpoints of all m + 1 sub-arcs."
+    - name: "canonical_first_layer"
+      informal: "For any real n x 2 matrix A with pairwise non-parallel rows, there exist a rotation angle theta, a permutation sigma, positive row scales alpha_i > 0, strictly increasing slopes t, and +/-1 signs s such that planarLayer A z i = alpha_i * firstLayer t s (rotate theta z) (sigma i) for all z and i; the map absorb sigma alpha on the weights is a bijection that preserves the rank of W 0, and at every depth L = d + 1 >= 2 the network with first layer A and weights W has as many sectors as the canonical network with weights absorb sigma alpha W."
+    - name: "arbitrary_first_layer"
+      informal: "For every depth L = d + 1 >= 2, positive widths w 0, ..., w d, arbitrary real first layer A, matrices W, and readout c: (1) breakPoints is finite and sectors <= fullBound w d; (2) rank(A) <= 1 implies sectors <= 2 and 4 <= fullBound w d; (3) rank(A) = 2 and not NonParallel A imply the first-layer break set is finite of cardinality at most 2 w 0 - 2 and sectors + 2 prod_{i < d} (w (i + 1) + 1) <= fullBound w d; and (4) not NonParallel A implies sectors < fullBound w d."
+    - name: "depth_one_sectors"
+      informal: "At depth 1, for every positive width n, strictly increasing slopes t, +/-1 signs s, and readout c with every c_i != 0, the depth-one network has exactly 2 n linear sectors."
+    - name: "network_regularity"
+      informal: "For every depth L = d + 1 >= 1, width profile w, real first layer A, matrices W, and readout c, generalNet w A W d c is continuous on R^2 and positively homogeneous of degree 1; the same holds for canonical net w t s W d c."
+    - name: "sectors_eq_maximal_arcs"
+      informal: "For every continuous function f : R^2 -> R whose breakPoints set on S^1 is finite, sectors f equals the number of maximal connected subsets of S^1 on which f agrees with a single linear form."
