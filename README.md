@@ -191,7 +191,7 @@ under `pp.all` in `Solution.lean`, listed in `comparator.json`, and audited in
   `arXiv:1901.09021`.
 - Magnus Hansson and Christoffer Olsson, *Feedforward neural networks with ReLU activation
   functions are linear splines*, Lund University Bachelor Thesis (2017).
-- Ingrid Daubechies, Ronald DeVore, Swann Foucart, Boris Hanin, and Guergana Petrova, *Nonlinear
+- Ingrid Daubechies, Ronald DeVore, Simon Foucart, Boris Hanin, and Guergana Petrova, *Nonlinear
   Approximation and (Deep) ReLU Networks*, `arXiv:1905.02199`.
 - Raman Arora, Amitabh Basu, Poorya Mianjy, and Anirbit Mukherjee, *Understanding Deep Neural
   Networks with Rectified Linear Units*, `arXiv:1611.01491`. The counting step of its Lemma D.5,

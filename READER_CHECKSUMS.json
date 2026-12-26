@@ -36,17 +36,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "0107952da86d3840d2282264ab36962857eb21933da0c10d5d87f916a0ae1be0",
+      "source_sha256": "d1cca28c05b721f5cbadf15a805fa458b8d7d3a58a5dc505a7f5b2414cc62caf",
       "source_lines": 219,
-      "reader_sha256": "3e22308d1f73d40ed765c2b3991a93b95edff0aa94d5da2ad7878956a056978c",
+      "reader_sha256": "d1afe9a263c68f53e9a8007a52db24009a212c87d7e4429df253c1b132812c2a",
       "reader_lines": 221,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "891a1336d76e7fe500ed88798f7ffac0326ec3d713b05ed274cc3624b32e71de",
+      "source_sha256": "c6199600cee914090b6d38ef7e46fd0233469207b865edcab200ddeb1977b613",
       "source_lines": 313,
-      "reader_sha256": "3d557a41645a13556baa82e7250ea0c01f2994eea8e36417742c05067ed9fddc",
+      "reader_sha256": "62865e9a7df97ba5cdca98ca7c7aac7b80897e7a88c2c7412f726dcb455e85f6",
       "reader_lines": 314,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
