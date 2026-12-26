@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "values of the example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gaps of the example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alternating signs have one even gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "criterion for all signs up to eight neurons",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one narrow layer and wide layers",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perturbations keep the count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one matrix at two depths",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table row 1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table row 2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table row 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "table row 4",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b1": {
+      "auxiliary": false,
+      "key": "b1",
+      "note": "",
+      "ratio": null,
+      "raw": "360",
+      "tex": "360",
+      "word": null
+    },
+    "b2": {
+      "auxiliary": false,
+      "key": "b2",
+      "note": "",
+      "ratio": null,
+      "raw": "540",
+      "tex": "540",
+      "word": null
+    },
+    "b3": {
+      "auxiliary": false,
+      "key": "b3",
+      "note": "",
+      "ratio": null,
+      "raw": "720",
+      "tex": "720",
+      "word": null
+    },
+    "b4": {
+      "auxiliary": false,
+      "key": "b4",
+      "note": "",
+      "ratio": null,
+      "raw": "900",
+      "tex": "900",
+      "word": null
+    },
+    "iterated": {
+      "auxiliary": false,
+      "key": "iterated",
+      "note": "",
+      "ratio": null,
+      "raw": "216",
+      "tex": "216",
+      "word": null
+    },
+    "n1": {
+      "auxiliary": false,
+      "key": "n1",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": null
+    },
+    "n2": {
+      "auxiliary": false,
+      "key": "n2",
+      "note": "",
+      "ratio": null,
+      "raw": "204",
+      "tex": "204",
+      "word": null
+    },
+    "n3": {
+      "auxiliary": false,
+      "key": "n3",
+      "note": "",
+      "ratio": null,
+      "raw": "384",
+      "tex": "384",
+      "word": null
+    },
+    "n4": {
+      "auxiliary": false,
+      "key": "n4",
+      "note": "",
+      "ratio": null,
+      "raw": "900",
+      "tex": "900",
+      "word": null
+    },
+    "pair": {
+      "auxiliary": false,
+      "key": "pair",
+      "note": "",
+      "ratio": null,
+      "raw": "264",
+      "tex": "264",
+      "word": null
+    },
+    "pairbound": {
+      "auxiliary": false,
+      "key": "pairbound",
+      "note": "",
+      "ratio": null,
+      "raw": "312",
+      "tex": "312",
+      "word": null
+    },
+    "three": {
+      "auxiliary": false,
+      "key": "three",
+      "note": "",
+      "ratio": null,
+      "raw": "96",
+      "tex": "96",
+      "word": null
+    },
+    "threebound": {
+      "auxiliary": false,
+      "key": "threebound",
+      "note": "",
+      "ratio": null,
+      "raw": "144",
+      "tex": "144",
+      "word": null
+    },
+    "wide": {
+      "auxiliary": false,
+      "key": "wide",
+      "note": "",
+      "ratio": null,
+      "raw": "180",
+      "tex": "180",
+      "word": null
+    }
+  }
+}
