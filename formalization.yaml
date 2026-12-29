@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Width-Profile Classification and Narrow-Width Bounds for Planar Bias-Free ReLU Sector Saturation"
+  name: "Planar Bias-Free ReLU Width-Profile Saturation"
   description: "We classify arbitrary-width deep bias-free planar ReLU networks that saturate the universal angular linear-sector upper bound 2 n_1 prod_{j=2}^L (n_j + 1) for depth L >= 2. For a fixed canonical first layer with pairwise non-parallel rows, saturation holds unconstrained or robustly on an ambient open neighborhood of rank-two centers if and only if n_1 is even with at least three even cyclic sign-change gaps, every intermediate width satisfies n_j >= 4, and the final width satisfies n_L >= 2. We also formalize all-depth uniform-radius recurrent weight tying for every recurrent width w >= 4 when the first layer satisfies this condition, the layerwise rank-one barrier, the local convexity-decomposition barrier for at most three hinges, and exact robustly attained bounds for single narrow bottlenecks of width 1, 2, or 3 when the first layer and the other widths meet these conditions. Lean proves 17 of 17 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/planar-bias-free-relu-width-profile-saturation"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["68T07", "52B11", "26B35"]
 
 sources:
-  - title: "Width-Profile Classification and Narrow-Width Bounds for Planar Bias-Free ReLU Sector Saturation"
+  - title: "Planar Bias-Free ReLU Width-Profile Saturation"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25661044"

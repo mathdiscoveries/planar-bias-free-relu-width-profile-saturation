@@ -1,12 +1,12 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
-      "source_sha256": "8c968fd659101b16087b1619ecb22e472305950a20ee615b478a227a8a5cc4ab",
+      "source_sha256": "65ca5dcb04f4135dfba6d606b718647967735c52595f9df40646653510c39709",
       "source_lines": 10,
-      "reader_sha256": "8217f4b3da60fe145f17604882851a24df8a0c69b43201e057601e814557fd76",
+      "reader_sha256": "d0cd3e9392ca3383c9134a543c8a3d4f340c6be3da62f88e0d1a9b1c8942b676",
       "reader_lines": 11,
       "summary": "standalone reader metadata export"
     },
@@ -36,17 +36,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "d1cca28c05b721f5cbadf15a805fa458b8d7d3a58a5dc505a7f5b2414cc62caf",
+      "source_sha256": "0c9c57c528fcd5870e0d7425d29e09c1e4f28009a337d5fd781e8ba798c951ca",
       "source_lines": 219,
-      "reader_sha256": "d1afe9a263c68f53e9a8007a52db24009a212c87d7e4429df253c1b132812c2a",
+      "reader_sha256": "11c816c7081078bc93dd51b019da54fc44ba7fd5d10bb3921715a7db2e4a34d6",
       "reader_lines": 221,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "c6199600cee914090b6d38ef7e46fd0233469207b865edcab200ddeb1977b613",
+      "source_sha256": "64456275b95baa43415e588e779a9daf8414d8954a20b04d78c5d11871057bca",
       "source_lines": 313,
-      "reader_sha256": "62865e9a7df97ba5cdca98ca7c7aac7b80897e7a88c2c7412f726dcb455e85f6",
+      "reader_sha256": "a2927b663242fef08e573b152c960de6363935fc598e9e25202aae87ac738865",
       "reader_lines": 314,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
