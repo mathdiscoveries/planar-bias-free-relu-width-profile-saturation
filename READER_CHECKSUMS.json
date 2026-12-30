@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
@@ -11,42 +11,1205 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "PlanarReluRobustTiedSectorSaturation/CycleCount.lean",
+      "source_sha256": "835debcab1c317b6413f216c49753e3a62f1e112b8f6b4ae16d005492186fe22",
+      "source_lines": 291,
+      "reader_sha256": "835debcab1c317b6413f216c49753e3a62f1e112b8f6b4ae16d005492186fe22",
+      "reader_lines": 291,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "495d735ad9c5ff6f7c04bdd988ee2c928b154b5df4f98176719064702546d756",
+      "dossier_code_sha256": "33c27807b529c8ac77540318e3f04ed82e7800b7d02cb11b399a659ed057bd91",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/Local.lean",
+      "source_sha256": "1eb0a60a44bd77a3d3789dd53e5618ce42e65adc4fa8418580b490c34da9549f",
+      "source_lines": 399,
+      "reader_sha256": "1eb0a60a44bd77a3d3789dd53e5618ce42e65adc4fa8418580b490c34da9549f",
+      "reader_lines": 399,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5956f8ae7aa93c392e52704acaf9ffe1bb63155e2578968d8260f93cf81a4e47",
+      "dossier_code_sha256": "4c1b203577875e6f4898a24eac7a18950f14896e1a110bfe8dd52e5cd6dc25ac",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/Main.lean",
+      "source_sha256": "f555744801c2e75d1541152320fa359c8c3a67d9559da8cd555e41e763b1daa9",
+      "source_lines": 549,
+      "reader_sha256": "f555744801c2e75d1541152320fa359c8c3a67d9559da8cd555e41e763b1daa9",
+      "reader_lines": 549,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "97ffd48366d51715e6932b5fb2e034268db398ececd500c85f5d4502a030695d",
+      "dossier_code_sha256": "3d71d0bf3f32191b20a9cb2fb1e633e0a3c842d2efe4b6212c4107027ad35ee2",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "mod_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          428,
+          false,
+          "mod_doc"
+        ],
+        [
+          428,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/Marks.lean",
+      "source_sha256": "e276e316d08e4bc34362a507e381deef2eae0479022d33751cdd292430d30b63",
+      "source_lines": 459,
+      "reader_sha256": "e276e316d08e4bc34362a507e381deef2eae0479022d33751cdd292430d30b63",
+      "reader_lines": 459,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "aaed47a8676ef24b730a20ff6a858ea310bfd42f174e4a082b046d5b7fa33611",
+      "dossier_code_sha256": "f9d67010043e25641f76bf5e11278afcd688c1cf49971b0e8b34af34b874e645",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/NarrowLayers.lean",
+      "source_sha256": "6987df03322d8cd75bc8c4e3626c85cfdb53c03cb345d1c1a1ec87fd6f5d16e9",
+      "source_lines": 667,
+      "reader_sha256": "6987df03322d8cd75bc8c4e3626c85cfdb53c03cb345d1c1a1ec87fd6f5d16e9",
+      "reader_lines": 667,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6286323104ddf79962dfbec69a8751a6e136e0229ef2ab93a7bd42f71e1e44ea",
+      "dossier_code_sha256": "8660f02fcfce7469e97a20715a3dea40e16fa65e725d8a6face74781a4ecfe95",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          509,
+          false,
+          "decl_doc"
+        ],
+        [
+          511,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/NarrowOneTwo.lean",
+      "source_sha256": "fed68eb6808e8322ddcc478fc8fe0763af71b2f371c8591a74372b1aa4740783",
+      "source_lines": 379,
+      "reader_sha256": "fed68eb6808e8322ddcc478fc8fe0763af71b2f371c8591a74372b1aa4740783",
+      "reader_lines": 379,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "63bc6d067c999fba9c4daeb564ce2f9ee0d1613d759e00feb5799dc410b8779c",
+      "dossier_code_sha256": "083a6d6e9da7f5182e55fbc990c292be1cced8a39dba273728a006239dd7afc8",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/Pieces.lean",
+      "source_sha256": "3a2aab6b4ebe81ae597c81c8985c6e812bb839926a9952e37eaccfb74a4356a4",
+      "source_lines": 455,
+      "reader_sha256": "3a2aab6b4ebe81ae597c81c8985c6e812bb839926a9952e37eaccfb74a4356a4",
+      "reader_lines": 455,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "55899dc56f93b64148daaa7aa63d6e0b62627b49f4f753bccaebc9ea7c9ab6c3",
+      "dossier_code_sha256": "6ed4725a9db94d69af7861e83ac74f61d23d3e613d3631c53f23b1e3ee325e52",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "mod_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "mod_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/Sanity.lean",
+      "source_sha256": "1294644fb1e53317d2a333324cf51bc6a1fb01387378ed68a66dc5eee310bc1b",
+      "source_lines": 687,
+      "reader_sha256": "1294644fb1e53317d2a333324cf51bc6a1fb01387378ed68a66dc5eee310bc1b",
+      "reader_lines": 687,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "dfb411156ed83c12cc482e88ad89661c99d44a3f4c70217db1320383fc06173e",
+      "dossier_code_sha256": "8fc97c62a522dbe881b4e07ee6fe02f601993e3d829a005a951f993c0daa75fd",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "mod_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "mod_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "mod_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "mod_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          361,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          423,
+          false,
+          "mod_doc"
+        ],
+        [
+          423,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          441,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "PlanarReluRobustTiedSectorSaturation/UpperBounds.lean",
+      "source_sha256": "83dee0736d23f1a6e35a139db9002119ada19bcd4c661fb4df60aeb85bfc7634",
+      "source_lines": 1406,
+      "reader_sha256": "83dee0736d23f1a6e35a139db9002119ada19bcd4c661fb4df60aeb85bfc7634",
+      "reader_lines": 1406,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b7bb8918895fd1fa5fa5e05eedc4361941043391cb20df96e0c25c7171f4ed95",
+      "dossier_code_sha256": "9e3d603b266a8ada03d1c4a19868b8409fd2d62010b55bae5ad69e8cfbfea673",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "mod_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "mod_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          805,
+          false,
+          "decl_doc"
+        ],
+        [
+          1043,
+          false,
+          "decl_doc"
+        ],
+        [
+          1078,
+          false,
+          "decl_doc"
+        ],
+        [
+          1089,
+          false,
+          "decl_doc"
+        ],
+        [
+          1230,
+          false,
+          "decl_doc"
+        ],
+        [
+          1240,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "PlanarReluRobustTiedSectorSaturation/fidelity-packet-record.json",
-      "source_sha256": "d929753606573ac9a78f9a19cf96b0e5c1be65ec34c2bb4e311768ddeaf96597",
+      "source_sha256": "e72f45c76f39de35960a8badd6c4cab19a2f0765b28de32b4b196a96f81aca0e",
       "source_lines": 107,
-      "reader_sha256": "a03fd22f3ac5ccfa86d32db0a4b92320491a5990d96011e03acb425f2d2e446c",
+      "reader_sha256": "fbb30ab796b3398255d8d6414877725c0cdc904d802ae34c99239bfea7d05c85",
       "reader_lines": 102,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "PlanarReluRobustTiedSectorSaturation/fidelity.json",
-      "source_sha256": "d32b500fa4c31296cba17d04ba4269922507986a01be9130cfab89088eaf8c82",
-      "source_lines": 642,
-      "reader_sha256": "3a6f7a12ba39dce3077686abd6ff146e6393a05d3b7b796492fad1aa146b0a40",
-      "reader_lines": 602,
+      "source_sha256": "a9a9c4a66544153d7952a57850ea1856579affd45bbfdd1161a0f09d763df5ac",
+      "source_lines": 638,
+      "reader_sha256": "598cbc78303c41537c328f06c9a658c5599864e1163e7f117a58f4788a324814",
+      "reader_lines": 620,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "PlanarReluRobustTiedSectorSaturation/receipt.json",
-      "source_sha256": "b5c7ef64ccbaa1384eb3ef448927e73e7f910fe4ee923f359d8ae5302720a4af",
-      "source_lines": 5151,
-      "reader_sha256": "233614e15f2910b143b0043728dfeec4ee4457311eb24daa5ed8fa4620d2f08b",
-      "reader_lines": 4703,
+      "source_sha256": "d08ae1c46c2d0b4c0a619b6169326c333ae0d3af612243eac6f3a1cb4b5e3095",
+      "source_lines": 5175,
+      "reader_sha256": "0638be17c23b8139c69c9e51079ddfcb53b26e4dcf1f0e7962634cbe173d4f2d",
+      "reader_lines": 4704,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "0c9c57c528fcd5870e0d7425d29e09c1e4f28009a337d5fd781e8ba798c951ca",
-      "source_lines": 219,
-      "reader_sha256": "11c816c7081078bc93dd51b019da54fc44ba7fd5d10bb3921715a7db2e4a34d6",
-      "reader_lines": 221,
+      "source_sha256": "d8d8771b8de327d1d38afada0cec12648fa4e8803d2ab179fa76e5ad1fa50c3a",
+      "source_lines": 220,
+      "reader_sha256": "577b1befe171c19541698b38dcf120972f7c18c36ac70b0c7a5914da0dfc4d73",
+      "reader_lines": 222,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "64456275b95baa43415e588e779a9daf8414d8954a20b04d78c5d11871057bca",
+      "source_sha256": "5418a3ae2c7510c044d225b33f7b2626e07bc45c70d46fd1cc406ec6fdb464b4",
       "source_lines": 313,
-      "reader_sha256": "a2927b663242fef08e573b152c960de6363935fc598e9e25202aae87ac738865",
+      "reader_sha256": "a1e2697261d319f09e25a7a906a04f37f7f22bc9551d06ec8e6c4f2e961a0050",
       "reader_lines": 314,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },
@@ -60,10 +1223,10 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "27b76e2de6a22839e65b2d2fadb119fad5f20a95691656178d4a8cd6759a1c10",
-      "source_lines": 589,
-      "reader_sha256": "ab4e2de7899bb10c07d30fc657b6cc986598c6e2b088f145df12463cae16e835",
-      "reader_lines": 591,
+      "source_sha256": "2d3830bf6689d7cec548e72f5096e0bf7938bf011620cc8d3259edeab35ade83",
+      "source_lines": 594,
+      "reader_sha256": "a6971fe1e783c46da6aeb328ab415c28cca40b9b4694ebfb295b550f636567b4",
+      "reader_lines": 596,
       "summary": "standalone reader metadata export"
     }
   ]

@@ -18,10 +18,10 @@ public import Mathlib.Topology.Connected.Basic
 # Width profiles and linear sectors of planar ReLU networks without bias: the statements
 
 A planar ReLU network without bias divides the circle of directions into linear sectors. The
-theorems below bound their number, say for which first layers and widths the bound is attained, give
-the exact maximum when one layer is too narrow, and give weights that attain the bound at every
-depth with one recurrent matrix. The definitions come first. The proofs in this file are
-placeholders.
+theorems below bound their number and say for which first layers and widths the bound is attained.
+For a first layer with `n₁` even and `E(s) ≥ 3` they also give the exact maximum when one layer is
+too narrow and the other widths are large enough, and weights that attain the bound at every depth
+with one recurrent matrix. The definitions come first. The proofs in this file are placeholders.
 -/
 
 @[expose] public section

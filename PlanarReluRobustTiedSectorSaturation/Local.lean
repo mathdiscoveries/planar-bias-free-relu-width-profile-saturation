@@ -251,8 +251,9 @@ theorem AffOn₁.exists_zero {g : ℝ → ℝ} {a b : ℝ} (H : AffOn₁ g a b) 
       · have h5 : b' ≤ -p / q := not_lt.1 fun h' => hf ⟨h4, h'⟩
         exact mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
 
-/-- The cuts made by one layer on an interval where its input is affine: at most one for each row
-that changes sign. This is the first part of Lemma 1.1 of the written proof on one arc. -/
+/-- The cuts made by one layer on an interval where its input is affine: at most `m`, and at most
+`m - 1` if some row does not have strictly opposite signs at the two ends. This is the first part of
+Lemma 1.1 of the written proof on one arc. -/
 theorem AffOn.exists_cuts {m n : ℕ} {h : ℝ → Fin n → ℝ} {a b : ℝ} (H : AffOn h a b)
     (hab : a ≤ b) (M : Matrix (Fin m) (Fin n) ℝ) :
     ∃ Z : Finset ℝ, Z.card ≤ m ∧

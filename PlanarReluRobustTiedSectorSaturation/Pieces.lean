@@ -13,9 +13,9 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 A path `H` through a layer and a function `F` of the parameter are cut into pieces. On each piece
 the record `PieceGood` keeps a lower bound for the breaks of `F` and says which linear functional
-`F` equals at each end. Two neighbouring pieces with the same functional at the common point glue,
-and that point is a new break (`PieceGood.join`, `PieceGood.chain`). This is the counting step of
-the lower bounds with narrow layers.
+`F` equals at each end. Two neighbouring pieces with the same functional at the common point glue if
+that functional is positive there, and that point is a new break (`PieceGood.join`,
+`PieceGood.chain`). This is the counting step of the lower bounds with narrow layers.
 
 `ArcGood` is the same record for one segment between two vectors, and `maskMap` is the linear map
 that a `ReLU` layer equals where its set of active rows is fixed.

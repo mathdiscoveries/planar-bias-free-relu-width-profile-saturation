@@ -15,7 +15,8 @@ public import PlanarReluRobustTiedSectorSaturation.NarrowThree
 Proves the remaining top-level theorems of `Challenge.lean`:
 - `single_matrix_tying` (Theorem 1(III.2));
 - `recurrent_tying_free_last_width` (Theorem 1(III.3));
-- `planar_sector_saturation` (Theorem 1(I–III.1), Theorem 2(II.1–II.4));
+- `planar_sector_saturation` (Theorem 1(I–III.1), and the exact maxima of Theorem 2(II.1–II.4) for a
+  first layer with `n₁` even and `E(s) ≥ 3`);
 - `widths_only_classification` (Corollary 1).
 
 Together with the theorems already proved in imported modules, all 17 theorems of `Challenge.lean`
@@ -284,7 +285,7 @@ theorem recurrent_tying_free_last_width (n k m : ℕ) (hn : 0 < n) (hk : 4 ≤ k
     rw [hnet_eq, ← hfb_eq] at h0
     exact qualifies_of_saturation _ 2 (by omega) hw'_pos t s ht hs W' c' h0
 
-/-! ## Theorem 1(I, II, III.1) and Theorem 2(II): `planar_sector_saturation` -/
+/-! ## Theorem 1(I, II, III.1) and the maxima of Theorem 2(II): `planar_sector_saturation` -/
 
 /-- **Main theorem.** Fix a depth `L = d + 1 ≥ 2`, positive widths `w 0, …, w d`, slopes
 `t` in strictly increasing order and signs `s i ∈ {1, -1}`.
@@ -385,7 +386,7 @@ theorem planar_sector_saturation (w : ℕ → ℕ) (d : ℕ) (hd : 1 ≤ d) (hw 
       rintro ⟨W, c, hsat⟩
       exact necessity_U_imp_W w d hd hw t s ht hs W c hsat
     tfae_finish
-  · -- Part 3: One narrow layer (Theorem 2(II.1–II.4))
+  · -- Part 3: One narrow layer (the maxima of Theorem 2(II.1–II.4))
     intro hq_s
     refine ⟨?_, ?_⟩
     · intro e hde hwd h4

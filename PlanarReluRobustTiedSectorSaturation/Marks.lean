@@ -16,8 +16,8 @@ public import Mathlib.Data.Nat.Find
 
 Antiperiodicity of `signExt`, periodicity of `Mark`, oddness of the mark count, existence and
 uniqueness of the cyclic distances between consecutive marks, their sum equal to `n`, the parity of
-`E(s)` for even `n`, the uniqueness of `(2, 2, 2)` at `n = 6`, and an explicit qualifying sign
-vector for every even `n ≥ 6`.
+`E(s)` for even `n`, the distances `(2, 2, 2)` as the only ones with `E(s) ≥ 3` at `n = 6`, and the
+existence of a qualifying sign vector for every even `n ≥ 6`.
 -/
 
 @[expose] public section
@@ -398,7 +398,7 @@ theorem marks_and_gaps (n : ℕ) (hn : 0 < n) (s : Fin n → ℝ) (hs : ∀ i, s
 
 end MarksBasic
 
-/-- Explicit qualifying sign vector for every even `n ≥ 6`: `s = (+, +, -, -, +, ..., +)`. -/
+/-- For every even `n ≥ 6` some sign vector qualifies. The proof uses `s = (+, +, -, -, +, ..., +)`. -/
 theorem exists_qualifying_signs (n : ℕ) (hn : 0 < n) (he : Even n) (h6 : 6 ≤ n) :
     ∃ s : Fin n → ℝ, (∀ i, s i = 1 ∨ s i = -1) ∧ Qualifies hn s := by
   classical

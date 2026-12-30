@@ -294,7 +294,8 @@ theorem segGood_two {n N : ℕ} {A : Matrix (Fin 2) (Fin n) ℝ} {T : (Fin 2 →
       rw [e0, linear_maskMap, Finset.sum_singleton]
       exact mul_neg_of_neg_of_pos ha1 hg1'
 
-/-- Width three in front of a good tail. About the rows only sign facts are assumed; the breaks of
+/-- Width three in front of a good tail. About the rows only sign facts are assumed and, where the
+coordinate is at least `ξ`, that five times row `1` is at most three times row `2`; the breaks of
 the tail, alone and behind the layer, are assumed finite on every segment. -/
 theorem segGood_three {n N : ℕ} {A : Matrix (Fin 3) (Fin n) ℝ} {T : (Fin 3 → ℝ) → ℝ}
     {v : Fin n → ℝ} {ξ : ℝ} (hT : SegGood T ![-1, 1, -1] (1 / 4) N)

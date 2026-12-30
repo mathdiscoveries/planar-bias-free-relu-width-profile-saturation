@@ -12,8 +12,8 @@ public import PlanarReluRobustTiedSectorSaturation.AngleCycle
 
 Proves:
 - `arbitrary_first_layer` (Section 1 item 1);
-- Universal sector bound and, at every depth `L ≥ 2`, layer-2 alternation necessity
-  (Theorem 1(I), Corollary 1.2(3));
+- Universal sector bound (Theorem 1(I)) and, at every depth `L ≥ 2`, the necessity of `n₁` even with
+  `E(s) ≥ 3` for saturation (`qualifies_of_saturation`, which replaces Corollary 1.2(3));
 - `rank_one_barrier` (Theorem 1(IV));
 - Exact upper bounds for last width 1, intermediate width 1, and intermediate width 2
   (Proposition 3.3(1–3)).
@@ -468,7 +468,7 @@ theorem arbitrary_first_layer (w : ℕ → ℕ) (d : ℕ) (hd : 1 ≤ d) (hw : �
   · have hA2 : A.rank = 2 := by omega
     have h3 := (hpart3 hA2 hnp).2.2; omega
 
-/-! ## Canonical first layer universal bound, rank-one barrier, and layer-2 alternation necessity -/
+/-! ## Canonical first layer universal bound, rank-one barrier, and necessity of `Qualifies` -/
 
 def canonMatrix {n : ℕ} (t s : Fin n → ℝ) : Matrix (Fin n) (Fin 2) ℝ :=
   fun i k => if k = 0 then -(s i * t i) else s i
@@ -562,8 +562,8 @@ theorem rank_one_barrier (w : ℕ → ℕ) (d : ℕ) (hd : 1 ≤ d) (hw : ∀ j,
   have := Nat.le_of_mul_le_mul_right hb' hA
   omega
 
-/-- Corollary 1.2(3) followed by the impossibility half of Proposition 2.4, which is how the proof
-of Corollary 3.4 begins. -/
+/-- Corollary 1.2(3) for the first row of `W₂` alone, followed by the impossibility half of
+Proposition 2.4. The proof of Corollary 3.4 begins in this way. -/
 theorem qualifies_of_saturation (w : ℕ → ℕ) (d : ℕ) (hd : 1 ≤ d) (hw : ∀ j, j ≤ d → 0 < w j)
     (t s : Fin (w 0) → ℝ) (ht : StrictMono t) (hs : ∀ i, s i = 1 ∨ s i = -1)
     (W : Weights w) (c : Fin (w d) → ℝ) (hsat : sectors (net w t s W d c) = fullBound w d) :

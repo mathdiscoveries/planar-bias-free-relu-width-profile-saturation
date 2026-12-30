@@ -464,8 +464,9 @@ theorem hingeSum_example_ne :
 /-! ## Witnesses for the hypotheses of the compared theorems
 
 Each theorem below lists every variable and hypothesis of one compared theorem, in order. The first
-layer is the one with slopes `0, 1, …, 5` and signs `(+, +, -, -, +, +)` wherever six neurons are
-used. -/
+layer is the one with slopes `0, 1, …, 5` and signs `(+, +, -, -, +, +)` wherever a theorem takes
+slopes and signs of six neurons. The example for `arbitrary_first_layer` has the zero matrix as its
+first layer. -/
 
 private theorem slopes_strictMono (n : ℕ) : StrictMono fun i : Fin n => ((i : ℕ) : ℝ) :=
   fun _ _ h => Nat.cast_lt.2 h

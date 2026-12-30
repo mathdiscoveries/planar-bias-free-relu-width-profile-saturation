@@ -5,7 +5,8 @@
 This Lean 4 formalization studies angular linear-sector counts of arbitrary-width deep bias-free
 planar ReLU networks on the unit circle $S^1$. For depth $L = d + 1 \ge 2$ and positive widths
 $(n_1, \dots, n_L) = (w(0), \dots, w(d))$, the universal upper bound is
-$2 n_1 \prod_{j=2}^L (n_j + 1)$. Parity is paid only at layer $1$: saturation holds (unconstrained
+$2 n_1 \prod_{j=2}^L (n_j + 1)$. Parity is paid only at layer $1$. For a canonical first layer, with
+strictly increasing slopes $t_1 < \dots < t_{n_1}$ and signs $s_i = \pm 1$, saturation holds (unconstrained
 or robustly on an ambient open neighborhood of rank-two centers) if and only if $n_1$ is even with
 at least three even cyclic sign-change gaps $E(s) \ge 3$, every intermediate width satisfies
 $n_j \ge 4$, and the final width satisfies $n_L \ge 2$. The package also formalizes all-depth
@@ -41,7 +42,7 @@ under `pp.all` in `Solution.lean`, listed in `comparator.json`, and audited in
 3. `PlanarReluRobustTiedSectorSaturation.marks_and_gaps`: For every positive $n$ and $\pm 1$ signs
    $s$: odd mark count $1 \le m \le n$, existence and uniqueness of each cyclic gap in
    $\{1, \dots, n\}$, gap sum equal to $n$, `evenGaps ≥ 3 → 6 ≤ n`, oddness of `evenGaps` for
-   even $n$, and uniqueness of the gap tuple $(2, 2, 2)$ at $n = 6$.
+   even $n$, and, at $n = 6$, `evenGaps ≥ 3` exactly for the gap tuple $(2, 2, 2)$.
 4. `PlanarReluRobustTiedSectorSaturation.single_matrix_tying`: For a canonical first layer of
    positive width $n$: attaining $2 n (n + 1)^d$ sectors at some depth $L = d + 1 \ge 2$ with a single
    tied $n \times n$ matrix $W$ forces $n$ even, $n \ge 6$, and `Qualifies`; conversely,
@@ -79,8 +80,8 @@ under `pp.all` in `Solution.lean`, listed in `comparator.json`, and audited in
     $w(d) \ge 2$, this bound is robustly attained around rank-two centers.
 11. `PlanarReluRobustTiedSectorSaturation.convexity_barrier`: On any closed arc of $S^1$ of angular
     length in $(0, \pi)$, for $1 \le m \le 3$ linear forms $\ell_i$ and weights $u_i$, any finite
-    partition into closed sub-arcs of constant weak sign has at most $m - 1$ sign-reversing
-    sub-arcs; when $m = 3$, no four strictly increasing angles in the arc have strictly
+    partition into closed sub-arcs on each of which every $\ell_i$ has constant weak sign has at most
+    $m - 1$ sub-arcs with strictly opposite signs of `hingeSum u l` at their two endpoints; when $m = 3$, no four strictly increasing angles in the arc have strictly
     alternating signs of `hingeSum u l`.
 12. `PlanarReluRobustTiedSectorSaturation.alternation_with_four_hinges`: For every $m \ge 4$ and
     any closed arc of $S^1$ of angular length in $(0, \pi)$, there exist $m$ linear forms $\ell_i$,
@@ -88,7 +89,7 @@ under `pp.all` in `Solution.lean`, listed in `comparator.json`, and audited in
     $i$-th interior angle is the only zero of $\ell_i$ on the arc, with strictly
     opposite signs of `hingeSum u l` at the endpoints of all $m + 1$ sub-arcs.
 13. `PlanarReluRobustTiedSectorSaturation.canonical_first_layer`: Any real $n \times 2$ first
-    layer $A$ with pairwise non-parallel rows reduces to canonical form via a rotation of
+    layer $A$ with nonzero, pairwise non-parallel rows reduces to canonical form via a rotation of
     $\mathbb{R}^2$, neuron permutation, and positive row rescaling absorbed into the columns of
     $W_2$, preserving the rank of $W_2$ and, at every depth $L \ge 2$, sector counts.
 14. `PlanarReluRobustTiedSectorSaturation.arbitrary_first_layer`: For every depth

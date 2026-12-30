@@ -10,6 +10,9 @@ public import PlanarReluRobustTiedSectorSaturation.NarrowLayers
 /-!
 # Exact narrow-width bounds for widths one and two (Theorem 2(II.1–II.3))
 
+The attainment below is for a first layer with `n₁` even and `E(s) ≥ 3` and for other widths at the
+thresholds that each theorem states.
+
 * `last_width_one`: the bound `3 n₁ ∏_{j=2}^{L-1} (n_j + 1)` and its robust attainment (Section 6.1).
 * `intermediate_width_one`: the bound `3 n₁ ∏_{r=2}^{j-1} (n_r + 1)` and its robust attainment
   (Section 6.2). Both cases of width one share `robustAt_width_one`: a layer of width one is a

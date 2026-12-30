@@ -12,8 +12,8 @@ public import PlanarReluRobustTiedSectorSaturation.TailSpec
 
 The lower bounds with a narrow layer all count in the same way: the vertices of an `AltCycle` that
 are break points, plus the breaks on the open arcs between them (`cycle_count`). A vertex is a
-break point when one linear functional describes the function on both sides of it and is negative
-at both neighbouring vertices (`vertex_mem_breakPoints`).
+break point when one linear functional describes the function on both sides of it, is positive at
+the vertex and is negative at both neighbouring vertices (`vertex_mem_breakPoints`).
 
 `SegGood T v ξ N` says that a readout `T` behind a layer has at least `N - 1` breaks on every
 segment from the negative to the positive side of a normalized coordinate; `TailHolds` is the case
